@@ -1,123 +1,48 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # ============================================================================
-# Alice Agent Installer (Linux / macOS)
+# Alice Agent — website launcher (Linux / macOS / Termux)
 # ============================================================================
-# Downloads the latest standalone release binary from GitHub and installs it.
+# Thin, versionless launcher: the real installer lives in the repository
+# (`scripts/install.sh`), so the site can never drift from it. Every run
+# fetches the current script from `main` and forwards the arguments.
 #
-# Usage:
+# Canonical usage:
 #   curl -fsSL https://alice-agent.stuko.dev/install.sh | bash
 #
-# Options:
-#   --install-dir DIR   Where to install (default: ~/.local/bin/alice)
-#   --version TAG       Install a specific release (default: latest)
-#   --uninstall         Remove the installed binary
+# With options:
+#   curl -fsSL https://alice-agent.stuko.dev/install.sh | bash -s -- --no-venv
+#   bash install.sh --tag v0.24.0
+#
+# The underlying installer accepts (among others):
+#   --tag <vX.Y.Z>    install that release tag instead of the default branch
+#   --no-venv         skip venv creation
+#   --skip-setup      skip the post-install setup wizard
+#
+# Standalone CLI binary for Linux is on the site's download card (latest
+# release, `alice-linux-x86_64.tar.gz`).
 # ============================================================================
 
-set -e
+set -euo pipefail
 
 REPO="Stuko0/alice-agent"
-BIN="alice"
-DEFAULT_INSTALL_DIR="$HOME/.local/bin"
+URL="https://raw.githubusercontent.com/${REPO}/main/scripts/install.sh"
 
-RED='\033[0;31m'; GREEN='\033[0;32m'; YELLOW='\033[0;33m'; CYAN='\033[0;36m'; NC='\033[0m'
+log()  { printf '\033[36mℹ\033[0m  %s\n' "$1"; }
+fail() { printf '\033[31m✘\033[0m  %s\n' "$1" >&2; exit 1; }
 
-log_info()    { printf "${CYAN}ℹ${NC}  %s\n" "$1"; }
-log_success() { printf "${GREEN}✔${NC}  %s\n" "$1"; }
-log_warn()    { printf "${YELLOW}⚠${NC}  %s\n" "$1"; }
-log_error()   { printf "${RED}✘${NC}  %s\n" "$1" >&2; }
+command -v curl >/dev/null 2>&1 || fail "curl is required to download the installer"
 
-INSTALL_DIR=""
-VERSION="latest"
-UNINSTALL=false
+log "Fetching the canonical installer from ${REPO} ..."
 
-# ------ args ------
-while [ $# -gt 0 ]; do
-    case "$1" in
-        --install-dir) INSTALL_DIR="$2"; shift 2 ;;
-        --version)     VERSION="$2"; shift 2 ;;
-        --uninstall)   UNINSTALL=true; shift ;;
-        -h|--help)
-            sed -n '4,15p' "$0"; exit 0 ;;
-        *) log_error "Unknown option: $1"; exit 1 ;;
-    esac
-done
+TMP="$(mktemp "${TMPDIR:-/tmp}/alice-install.XXXXXX")"
+cleanup() { rm -f "$TMP"; }
+trap cleanup EXIT INT TERM
 
-OS="$(uname -s)"
-ARCH="$(uname -m)"
-
-# ------ uninstall ------
-if [ "$UNINSTALL" = true ]; then
-    TARGET="${INSTALL_DIR:-$DEFAULT_INSTALL_DIR}/$BIN"
-    if [ -f "$TARGET" ]; then
-        rm -f "$TARGET"
-        log_success "Removed $TARGET"
-        log_info "Data dir ~/.alice was left untouched (remove manually if desired)"
-    else
-        log_warn "Nothing installed at $TARGET"
-    fi
-    exit 0
+if ! curl -fsSL --retry 3 --retry-delay 1 -H 'Cache-Control: no-cache' "$URL" -o "$TMP"; then
+    fail "Could not download the installer from GitHub: ${URL}"
 fi
 
-# ------ platform mapping ------
-case "$OS:$ARCH" in
-    Linux:x86_64)        ASSET_PATTERN="alice-linux-x86_64.tar.gz" ;;
-    Linux:aarch64|Linux:arm64)
-        log_error "Linux ARM64 builds are not available yet."; exit 1 ;;
-    Darwin:*)
-        log_error "macOS binaries are not released yet — próximamente."
-        exit 1 ;;
-    *)
-        log_error "Unsupported platform: $OS/$ARCH"; exit 1 ;;
-esac
+# Refuse to execute a captive-portal / error page.
+grep -q "Alice Agent Installer" "$TMP" || fail "Downloaded file does not look like the Alice installer (network/proxy page?)"
 
-# ------ resolve release ------
-if [ "$VERSION" = "latest" ]; then
-    API="https://api.github.com/repos/$REPO/releases/latest"
-else
-    API="https://api.github.com/repos/$REPO/releases/tags/$VERSION"
-fi
-
-log_info "Resolving release from $REPO ($VERSION)..."
-DOWNLOAD_URL="$(curl -fsSL "$API" | grep -oP '"browser_download_url":\s*"\K[^"]+' | grep -F "$ASSET_PATTERN" | head -n 1 || true)"
-TAG_NAME="$(curl -fsSL "$API" | grep -oP '"tag_name":\s*"\K[^"]+' | head -n 1 || true)"
-
-if [ -z "$DOWNLOAD_URL" ]; then
-    log_error "Asset '$ASSET_PATTERN' not found in release ${TAG_NAME:-unknown}."
-    log_error "List available assets at https://github.com/$REPO/releases"
-    exit 1
-fi
-
-DEST_DIR="${INSTALL_DIR:-$DEFAULT_INSTALL_DIR}"
-DEST="$DEST_DIR/$BIN"
-
-log_info "Downloading $TAG_NAME → $DOWNLOAD_URL"
-TMPDIR_DOWNLOAD="$(mktemp -d)"
-trap 'rm -rf "$TMPDIR_DOWNLOAD"' EXIT
-curl -fsSL -o "$TMPDIR_DOWNLOAD/alice.tar.gz" "$DOWNLOAD_URL"
-
-log_info "Extracting..."
-tar -xzf "$TMPDIR_DOWNLOAD/alice.tar.gz" -C "$TMPDIR_DOWNLOAD"
-if [ ! -f "$TMPDIR_DOWNLOAD/$BIN" ]; then
-    log_error "Tarball did not contain a top-level '$BIN' binary."
-    tar -tzf "$TMPDIR_DOWNLOAD/alice.tar.gz" | head >&2
-    exit 1
-fi
-
-# ------ install ------
-mkdir -p "$DEST_DIR"
-install -m 0755 "$TMPDIR_DOWNLOAD/$BIN" "$DEST"
-
-log_success "Installed Alice Agent $TAG_NAME → $DEST"
-
-# PATH hint
-case ":$PATH:" in
-    *":$DEST_DIR:"*) ;;
-    *)
-        log_warn "$DEST_DIR is not in your PATH."
-        log_info "Add it:  echo 'export PATH=\"$DEST_DIR:\$PATH\"' >> ~/.bashrc (or ~/.zshrc)"
-        ;;
-esac
-
-echo
-log_success "Run:  $BIN --help     or     $BIN chat"
-log_info  "First run creates ~/.alice/ (config, sessions, memory, skills)."
+bash "$TMP" "$@"

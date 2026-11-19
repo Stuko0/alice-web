@@ -1,72 +1,62 @@
 # ============================================================================
-# Alice Agent Installer (Windows)
+# Alice Agent — website launcher (Windows)
 # ============================================================================
-# Downloads the latest Windows Setup .exe release from GitHub and launches it.
+# This file is a thin, versionless launcher. The real installer lives in the
+# repository (`scripts/install.ps1`) so the website can never drift from it:
+# every run fetches the current script from `main`.
 #
-# Usage (PowerShell):
+# Canonical usage:
 #   iex (irm https://alice-agent.stuko.dev/install.ps1)
 #
-# Options:
-#   -DownloadOnly       Just download the installer, do not launch it.
-#   -Version <tag>      Install a specific release (default: latest).
+# With options (PowerShell 7 / Windows PowerShell 5.1):
+#   $s = irm https://alice-agent.stuko.dev/install.ps1
+#   & ([scriptblock]::Create($s)) -Tag v0.24.0 -IncludeDesktop
+#
+# Useful switches the underlying installer accepts:
+#   -Tag <vX.Y.Z>       install that release tag instead of the default branch
+#   -IncludeDesktop     force the desktop app even outside a graphical session
+#   -NoDesktop          never install the desktop (servers / automation)
+#   -NoVenv, -SkipSetup advanced install options
+#
+# Just want the desktop app? Use the Windows button on the site: it downloads
+# the NSIS installer straight from the latest GitHub release (user scope, no
+# UAC, no Python/Node needed).
 # ============================================================================
 
-[CmdletBinding()]
+[CmdletBinding(PositionalBinding = $false)]
 param(
-    [switch]$DownloadOnly,
-    [string]$Version = "latest"
+    [Parameter(ValueFromRemainingArguments = $true)]
+    [object[]]$Forwarded = @()
 )
 
 $ErrorActionPreference = "Stop"
 
-$Repo    = "Stuko0/alice-agent"
-$Pattern = "Alice-.*-Setup\.exe$"
+$repo = "Stuko0/alice-agent"
+$url = "https://raw.githubusercontent.com/$repo/main/scripts/install.ps1"
 
-function Write-Step([string]$msg) { Write-Host "ℹ  $msg" -ForegroundColor Cyan }
-function Write-Ok([string]$msg)   { Write-Host "✔  $msg" -ForegroundColor Green }
-function Write-Err([string]$msg)  { Write-Host "✘  $msg" -ForegroundColor Red }
+Write-Host ""
+Write-Host "  Alice Agent installer" -ForegroundColor Magenta
+Write-Host "  Fetching the canonical installer from $repo ..." -ForegroundColor DarkGray
+Write-Host ""
 
-if ($Version -eq "latest") {
-    $api = "https://api.github.com/repos/$Repo/releases/latest"
-} else {
-    $api = "https://api.github.com/repos/$Repo/releases/tags/$Version"
-}
-
-Write-Step "Resolving release from $Repo ($Version)..."
 try {
-    $rel = Invoke-RestMethod -Uri $api -Headers @{ "User-Agent" = "AliceInstaller" } -ErrorAction Stop
+    $body = Invoke-RestMethod -Uri $url -Headers @{
+        "User-Agent"    = "alice-web-launcher"
+        "Cache-Control" = "no-cache"
+    } -UseBasicParsing -ErrorAction Stop
 } catch {
-    Write-Err "Failed to query GitHub releases: $_"
+    Write-Host "Could not download the installer from GitHub: $_" -ForegroundColor Red
+    Write-Host "Download it manually: https://github.com/$repo/blob/main/scripts/install.ps1" -ForegroundColor Yellow
     exit 1
 }
 
-$asset = $rel.assets | Where-Object { $_.name -match $Pattern } | Select-Object -First 1
-if (-not $asset) {
-    Write-Err "No Windows installer asset matching '$Pattern' in release $($rel.tag_name)."
-    Write-Err "See https://github.com/$Repo/releases"
+# Cheap sanity check: refuse to execute a captive-portal / error page.
+if ($body -notmatch "Alice Agent Installer") {
+    Write-Host "The downloaded script does not look like the Alice installer (network/proxy page?)." -ForegroundColor Red
+    Write-Host "Download it manually: https://github.com/$repo/blob/main/scripts/install.ps1" -ForegroundColor Yellow
     exit 1
 }
 
-$destDir = Join-Path $env:TEMP "alice-agent-installer"
-New-Item -ItemType Directory -Path $destDir -Force | Out-Null
-$dest = Join-Path $destDir $asset.name
-
-Write-Step "Downloading $($rel.tag_name) → $($asset.browser_download_url)"
-try {
-    Invoke-WebRequest -Uri $asset.browser_download_url -OutFile $dest -UseBasicParsing -ErrorAction Stop
-} catch {
-    Write-Err "Download failed: $_"
-    exit 1
-}
-Write-Ok "Saved → $dest"
-
-if ($DownloadOnly) {
-    Write-Ok "Download-only mode — finished. Run the file manually to install."
-    Write-Host ""
-    Write-Host "  & `"$dest`"" -ForegroundColor Yellow
-    exit 0
-}
-
-Write-Step "Launching installer (GUI)…"
-Start-Process -FilePath $dest -Wait
-Write-Ok "Alice Agent installed. Start it from the Start Menu or run 'Alice' from a new terminal."
+# Execute in-process so `exit` inside the installer behaves normally and the
+# user's PowerShell session sees its output.
+& ([scriptblock]::Create($body)) @Forwarded

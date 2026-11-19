@@ -1,64 +1,175 @@
 ---
-import { Download, Apple, Monitor, Terminal } from "lucide-react";
+import { Download, Apple, Monitor, Terminal, ShieldCheck, Command } from "lucide-react";
 import { getLatestRelease } from "../lib/releases";
 
 const release = await getLatestRelease();
+
+// Windows: the installer bundles the shell + Python runtime + agent tree, so
+// it is the primary download. The portable pair (shell + resources.zip) stays
+// available for advanced users and is what older releases shipped.
+const winPrimary = release.windowsInstaller ?? release.windowsPortable;
+const winSecondary = release.windowsInstaller ? release.windowsPortable : null;
+
+const mb = (size: number | null) => (size ? `${Math.round(size / 1e6)} MB` : null);
+const winPrimarySize = mb(winPrimary?.size ?? null);
+const linuxSize = mb(release.linuxCli?.size ?? null);
 ---
 
 <div class="mt-8 w-full max-w-2xl">
   <p class="mb-5 text-center text-sm font-medium uppercase tracking-widest text-rpm-muted">
     <span class="inline-flex items-center gap-2">
       <span class="h-px w-8 bg-rpm-highlight-med"></span>
-      Or download the desktop app
+      Download the desktop app
       <span class="h-px w-8 bg-rpm-highlight-med"></span>
     </span>
   </p>
+
   <div class="grid grid-cols-3 gap-3">
-    <!-- macOS → coming soon -->
-    <div class="flex flex-col items-center gap-2 rounded-xl border border-rpm-highlight-med/30 bg-rpm-surface/60 px-4 py-4 opacity-60">
+    <!-- macOS: no prebuilt artifact in the release pipeline yet -->
+    <div class="flex flex-col items-center gap-2 rounded-xl border border-rpm-highlight-med/30 bg-rpm-surface/60 px-4 py-4 text-center opacity-80">
       <Apple class="h-6 w-6 text-rpm-muted" />
       <span class="text-xs font-medium text-rpm-muted">macOS</span>
-      <span class="text-[10px] italic text-rpm-muted/60">Próximamente</span>
+      <a
+        href="#install"
+        class="text-[10px] font-medium text-rpm-iris underline-offset-2 hover:underline"
+      >
+        Instalar por comandos
+      </a>
     </div>
 
-    <!-- Windows → latest release (only if exe asset exists) -->
-    {release.winExeUrl ? (
-      <a
-        href={release.winExeUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="group flex flex-col items-center gap-2 rounded-xl border border-rpm-love/40 bg-rpm-love/10 px-4 py-4 text-rpm-love transition hover:bg-rpm-love/20 hover:shadow-lg hover:-translate-y-1"
-      >
-        <Monitor class="h-6 w-6 transition group-hover:-translate-y-0.5" />
-        <span class="text-xs font-medium">Windows</span>
-        <span class="flex items-center gap-1 text-[10px] font-medium">
+    <!-- Windows: installer first, portable pair as the secondary option -->
+    {winPrimary ? (
+      <div class="group relative flex flex-col items-center gap-2 rounded-xl border border-rpm-love/40 bg-rpm-love/10 px-3 py-4 text-center transition hover:bg-rpm-love/20 hover:shadow-lg">
+        <Monitor class="h-6 w-6 text-rpm-love transition group-hover:-translate-y-0.5" />
+        <span class="text-xs font-medium text-rpm-love">Windows</span>
+        <a
+          href={winPrimary.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center gap-1 text-[10px] font-semibold text-rpm-love underline-offset-2 hover:underline"
+          data-alice-release={release.live ? "windows" : undefined}
+        >
           <Download class="h-3 w-3" />
-          {release.winExeName}
-        </span>
-        <span class="text-[10px] text-rpm-muted">v{release.version}</span>
-      </a>
+          {release.hasWindowsInstaller ? "Instalador" : "Descargar"}
+          {winPrimarySize ? <span class="font-normal opacity-70">· {winPrimarySize}</span> : null}
+        </a>
+        <span class="text-[10px] text-rpm-muted">v<span data-alice-version>{release.version}</span></span>
+        {winSecondary ? (
+          <a
+            href={winSecondary.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[9px] text-rpm-muted/80 underline-offset-2 hover:text-rpm-love hover:underline"
+            title={`${winSecondary.name} (necesita resources.zip)`}
+          >
+            portable (.exe)
+          </a>
+        ) : null}
+        {release.windowsInstaller?.sha256Url ? (
+          <a
+            href={release.windowsInstaller.sha256Url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 text-[9px] text-rpm-muted/70 hover:text-rpm-love"
+            title="Verificar la descarga"
+          >
+            <ShieldCheck class="h-2.5 w-2.5" />
+            SHA-256
+          </a>
+        ) : null}
+      </div>
     ) : (
-      <div class="flex flex-col items-center gap-2 rounded-xl border border-rpm-highlight-med/30 bg-rpm-surface/60 px-4 py-4 opacity-60">
+      <div class="flex flex-col items-center gap-2 rounded-xl border border-rpm-highlight-med/30 bg-rpm-surface/60 px-4 py-4 text-center opacity-80">
         <Monitor class="h-6 w-6 text-rpm-muted" />
         <span class="text-xs font-medium text-rpm-muted">Windows</span>
-        <span class="text-[10px] italic text-rpm-muted/60">Próximamente</span>
+        <a href="#install" class="text-[10px] font-medium text-rpm-iris underline-offset-2 hover:underline">
+          Instalar por comandos
+        </a>
       </div>
     )}
 
-    <!-- Linux → latest release -->
+    <!-- Linux: standalone CLI from the latest release -->
+    {release.linuxCli ? (
+      <div class="group flex flex-col items-center gap-2 rounded-xl border border-rpm-pine/40 bg-rpm-pine/10 px-3 py-4 text-center transition hover:bg-rpm-pine/20 hover:shadow-lg">
+        <Terminal class="h-6 w-6 text-rpm-pine transition group-hover:-translate-y-0.5" />
+        <span class="text-xs font-medium text-rpm-pine">Linux</span>
+        <a
+          href={release.linuxCli.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center gap-1 text-[10px] font-semibold text-rpm-pine underline-offset-2 hover:underline"
+        >
+          <Download class="h-3 w-3" />
+          CLI
+          {linuxSize ? <span class="font-normal opacity-70">· {linuxSize}</span> : null}
+        </a>
+        <span class="text-[10px] text-rpm-muted">v<span data-alice-version>{release.version}</span></span>
+        <a href="#install" class="text-[9px] text-rpm-muted/80 underline-offset-2 hover:text-rpm-pine hover:underline">
+          o instalar completo
+        </a>
+      </div>
+    ) : (
+      <div class="flex flex-col items-center gap-2 rounded-xl border border-rpm-highlight-med/30 bg-rpm-surface/60 px-4 py-4 text-center opacity-80">
+        <Terminal class="h-6 w-6 text-rpm-muted" />
+        <span class="text-xs font-medium text-rpm-muted">Linux</span>
+        <a href="#install" class="text-[10px] font-medium text-rpm-iris underline-offset-2 hover:underline">
+          Instalar por comandos
+        </a>
+      </div>
+    )}
+  </div>
+
+  <p class="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-[10px] text-rpm-muted">
     <a
-      href={release.linuxTarUrl}
+      href={release.pageUrl}
       target="_blank"
       rel="noopener noreferrer"
-      class="group flex flex-col items-center gap-2 rounded-xl border border-rpm-pine/40 bg-rpm-pine/10 px-4 py-4 text-rpm-pine transition hover:bg-rpm-pine/20 hover:shadow-lg hover:-translate-y-1"
+      class="inline-flex items-center gap-1 hover:text-rpm-text"
     >
-      <Terminal class="h-6 w-6 transition group-hover:-translate-y-0.5" />
-      <span class="text-xs font-medium">Linux</span>
-      <span class="flex items-center gap-1 text-[10px] font-medium">
-        <Download class="h-3 w-3" />
-        {release.linuxTarName}
-      </span>
-      <span class="text-[10px] text-rpm-muted">v{release.version}</span>
+      <Command class="h-3 w-3" />
+      Release {release.tag}
     </a>
-  </div>
+    <span class="opacity-40">·</span>
+    <span>Instalación completa (CLI + desktop) en la terminal, abajo</span>
+  </p>
 </div>
+
+<!--
+  Progressive enhancement: the hrefs above already resolve to
+  `releases/latest/download/<asset>`, so they are fresh without a rebuild. This
+  script only refreshes the printed version (and, if a release renamed an
+  asset, repoints the Windows link) from the live API. Any failure leaves the
+  build-time values untouched.
+-->
+<script>
+  (async () => {
+    const REPO = "Stuko0/alice-agent";
+    try {
+      const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, {
+        headers: { Accept: "application/vnd.github+json" },
+      });
+      if (!res.ok) return;
+      const rel = await res.json();
+      const tag: string = rel?.tag_name ?? "";
+      if (!tag) return;
+
+      const version = tag.replace(/^v/, "");
+      document.querySelectorAll<HTMLElement>("[data-alice-version]").forEach((el) => {
+        el.textContent = version;
+      });
+
+      const assets: Array<{ name: string }> = rel?.assets ?? [];
+      const names = assets.map((a) => a.name);
+      const latest = `https://github.com/${REPO}/releases/latest/download`;
+      const installer = names.find((n) => n === "alice-desktop-amd64-installer.exe") ?? names.find((n) => /installer.*\.exe$/i.test(n));
+
+      if (installer) {
+        document.querySelectorAll<HTMLAnchorElement>('[data-alice-release="windows"]').forEach((a) => {
+          a.href = `${latest}/${installer}`;
+        });
+      }
+    } catch {
+      /* keep the build-time links */
+    }
+  })();
+</script>
