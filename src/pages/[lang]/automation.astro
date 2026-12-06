@@ -2,7 +2,8 @@
 import Layout from "../../components/Layout.astro";
 import { BlueprintsGrid } from "../../components/BlueprintsGrid";
 import { ScrollReveal } from "../../components/ScrollReveal";
-import { Zap, ArrowRight, Search, Settings2, Send } from "lucide-react";
+import { ArrowRight, Search, Settings2, Send } from "lucide-react";
+import AliceIcon from "../../components/icons/AliceIcon.astro";
 import { getT } from "../../i18n.server";
 import blueprintsData from "../../../public/api/automation-blueprints.json";
 
@@ -27,14 +28,14 @@ const title = `${t.automationPage.title} — Alice Agent`;
 
     <div class="relative mx-auto max-w-4xl px-6 text-center">
       <div class="header-ornate">
-        <span class="suit-club">♣</span>
+        <span aria-hidden class="suit-club">♣</span>
         <span class="line" style="background: linear-gradient(90deg, transparent, var(--color-rpm-gold))"></span>
-        <span class="suit-heart">♥</span>
+        <span aria-hidden class="suit-heart">♥</span>
         <span class="line" style="background: linear-gradient(90deg, var(--color-rpm-gold), transparent)"></span>
-        <span class="suit-club">♣</span>
+        <span aria-hidden class="suit-club">♣</span>
       </div>
       <div class="inline-flex items-center gap-2 rounded-full border border-rpm-gold/30 bg-rpm-gold/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-rpm-text">
-        <Zap class="h-3.5 w-3.5" />
+        <AliceIcon name="watch" class="h-3.5 w-3.5" />
         {t.automationPage.badge}
         <span class="opacity-40" aria-hidden>♣</span>
       </div>
@@ -60,7 +61,7 @@ const title = `${t.automationPage.title} — Alice Agent`;
           const suitClasses = ["suit-spade", "suit-heart", "suit-diamond"];
           return (
             <div class={`card-alice ${["border-suit-spade", "border-suit-heart", "border-suit-diamond"][i % 3]} ${["bg-suit-spade", "bg-suit-heart", "bg-suit-diamond"][i % 3]}`}>
-              <span class={`suit-watermark ${suitClasses[i % 3]}`}>{suits[i % 3]}</span>
+              <span aria-hidden class={`suit-watermark ${suitClasses[i % 3]}`}>{suits[i % 3]}</span>
               <div class="p-6 pt-12">
                 <div class="mb-4 flex items-center gap-3">
                   <span class={`inline-flex rounded-xl border-2 ${["border-suit-spade", "border-suit-heart", "border-suit-diamond"][i % 3]} bg-rpm-base/60 p-3 ${["text-rpm-iris", "text-rpm-love", "text-rpm-gold"][i % 3]}`}>
@@ -111,9 +112,9 @@ const title = `${t.automationPage.title} — Alice Agent`;
       <!-- Guide CTA -->
       <ScrollReveal client:visible>
         <div class="card-alice border-suit-diamond bg-suit-diamond mt-12">
-          <span class="suit-watermark suit-diamond">♦</span>
-          <span class="suit-corner suit-corner-tl suit-diamond">♦</span>
-          <span class="suit-corner suit-corner-br suit-diamond">♦</span>
+          <span aria-hidden class="suit-watermark suit-diamond">♦</span>
+          <span aria-hidden class="suit-corner suit-corner-tl suit-diamond">♦</span>
+          <span aria-hidden class="suit-corner suit-corner-br suit-diamond">♦</span>
           <div class="p-8 pt-14 text-center">
             <a href="https://alice-agent.stuko.dev/docs/guides/automate-with-cron" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-rpm-rose px-6 py-3 font-medium text-rpm-base transition hover:bg-rpm-foam">
               {t.automationPage.guideCta} <ArrowRight class="h-4 w-4" />

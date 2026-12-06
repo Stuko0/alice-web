@@ -2,47 +2,41 @@
 import Layout from "../../components/Layout.astro";
 import HeroSection from "../../components/HeroSection.astro";
 import HeroTerminal from "../../components/HeroTerminal.astro";
-import AnimatedBackground from "../../components/AnimatedBackground.astro";
 import Stats from "../../components/Stats.astro";
-import WhyAlice from "../../components/WhyAlice.astro";
-import HowItWorks from "../../components/HowItWorks.astro";
 import UseCases from "../../components/UseCases.astro";
 import { Showcase } from "../../components/Showcase";
 import FAQ from "../../components/FAQ.astro";
-import Roadmap from "../../components/Roadmap.astro";
+import StartHere from "../../components/StartHere.astro";
 import DesktopDownload from "../../components/DesktopDownload.astro";
 import { InstallCommand } from "../../components/InstallCommand";
-import { RotatingCard } from "../../components/RotatingCard";
 import { ScrollReveal } from "../../components/ScrollReveal";
 import { FeatureCard } from "../../components/FeatureCard";
-import { ArrowRight, Heart } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { getT } from "../../i18n.server";
-import { getLatestRelease, getStars } from "../../lib/releases";
 import skillsData from "../../../public/api/skills.json";
 
 export const getStaticPaths = () => [{ params: { lang: "es" } }, { params: { lang: "en" } }, { params: { lang: "it" } }];
 
 const lng = (Astro.currentLocale ?? "es") as "es" | "en" | "it";
 const t = getT(lng);
-const release = await getLatestRelease();
-const stars = await getStars();
 
 const features = [
-  { iconName: "Brain" as const, title: t.features.persistentMemory, desc: t.features.persistentMemoryDesc, color: "iris" as const },
-  { iconName: "Eye" as const, title: t.features.webBrowse, desc: t.features.webBrowseDesc, color: "foam" as const },
-  { iconName: "Heart" as const, title: t.features.creative, desc: t.features.creativeDesc, color: "love" as const },
-  { iconName: "Clock" as const, title: t.features.scheduled, desc: t.features.scheduledDesc, color: "gold" as const },
-  { iconName: "Shield" as const, title: t.features.sandbox, desc: t.features.sandboxDesc, color: "pine" as const },
-  { iconName: "Globe" as const, title: t.features.multiChannel, desc: t.features.multiChannelDesc, color: "rose" as const },
+  { iconName: "mirror" as const, title: t.features.persistentMemory, desc: t.features.persistentMemoryDesc, color: "iris" as const },
+  { iconName: "door" as const, title: t.features.webBrowse, desc: t.features.webBrowseDesc, color: "foam" as const },
+  { iconName: "rose" as const, title: t.features.creative, desc: t.features.creativeDesc, color: "love" as const },
+  { iconName: "watch" as const, title: t.features.scheduled, desc: t.features.scheduledDesc, color: "gold" as const },
+  { iconName: "keyhole" as const, title: t.features.sandbox, desc: t.features.sandboxDesc, color: "pine" as const },
+  { iconName: "envelope" as const, title: t.features.multiChannel, desc: t.features.multiChannelDesc, color: "rose" as const },
 ];
 
 const showcaseTabs = [
   {
-    id: "tui" as const,
-    label: t.showcase.tabs.tui,
-    caption: t.showcase.captions.tui,
-    src: "/img/dashboard/chat.webp",
-    alt: t.showcase.tabs.tui,
+    id: "demo" as const,
+    label: t.showcase.tabs.demo,
+    caption: t.showcase.captions.demo,
+    src: "/img/demo/alice-demo.gif",
+    poster: "/img/demo/alice-demo-poster.webp",
+    alt: t.showcase.tabs.demo,
     href: `/${lng}/features`,
   },
   {
@@ -61,23 +55,18 @@ const showcaseTabs = [
     alt: t.showcase.tabs.kanban,
     href: `/${lng}/features`,
   },
+  {
+    id: "tui" as const,
+    label: t.showcase.tabs.tui,
+    caption: t.showcase.captions.tui,
+    src: "/img/dashboard/chat-dashboard.webp",
+    alt: t.showcase.tabs.tui,
+    href: `/${lng}/features`,
+  },
 ];
 
-const REPO_URL = "https://github.com/Stuko0/alice-agent";
-const DISCORD_URL = "https://discord.gg/Stuko";
-
-const slidesText = [
-  { title: t.featurePreview.slides.memory, desc: t.features.persistentMemoryDesc },
-  { title: t.featurePreview.slides.automation, desc: t.features.scheduledDesc },
-  { title: t.featurePreview.slides.browse, desc: t.features.webBrowseDesc },
-  { title: t.featurePreview.slides.sandbox, desc: t.features.sandboxDesc },
-  { title: t.featurePreview.slides.creative, desc: t.features.creativeDesc },
-  { title: t.featurePreview.slides.schedule, desc: t.features.scheduledDesc },
-];
-
-const title = `Alice Agent — ${t.hero.title}`;
+const title = t.hero.metaTitle;
 const description = t.hero.description;
-const version = release.version;
 const bundledSkills = String((skillsData as { meta: { bundledSkills: number } }).meta.bundledSkills);
 ---
 
@@ -85,7 +74,7 @@ const bundledSkills = String((skillsData as { meta: { bundledSkills: number } })
   <script slot="head" type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: t.faq.items.map((item) => ({
+    mainEntity: t.faq.items.filter((item) => item.home).map((item) => ({
       "@type": "Question",
       name: item.q,
       acceptedAnswer: { "@type": "Answer", text: item.a },
@@ -105,24 +94,27 @@ const bundledSkills = String((skillsData as { meta: { bundledSkills: number } })
   </HeroSection>
 
   <Stats
-    stars={String(stars)}
     skills={bundledSkills}
     channels="21+"
+    license="MIT"
     labels={t.stats}
   />
 
-  <WhyAlice
-    title={t.why.title}
-    subtitle={t.why.subtitle}
-    withoutTitle={t.why.without}
-    withTitle={t.why.with}
-    rows={t.why.rows}
-  />
+  <section id="download" class="relative overflow-hidden py-12 bg-rpm-base">
+    <div class="fabric-pattern"></div>
+    <div class="section-vignette"></div>
+    <div class="relative mx-auto flex max-w-5xl flex-col items-center px-6">
+      <DesktopDownload />
+    </div>
+  </section>
 
-  <HowItWorks
-    title={t.how.title}
-    subtitle={t.how.subtitle}
-    steps={t.how.steps}
+  <StartHere
+    title={t.start.title}
+    subtitle={t.start.subtitle}
+    steps={t.start.steps}
+    withoutTitle={t.start.without}
+    withTitle={t.start.with}
+    rows={t.start.rows}
   />
 
   <Showcase
@@ -140,51 +132,6 @@ const bundledSkills = String((skillsData as { meta: { bundledSkills: number } })
     subtitle={t.useCases.subtitle}
     cases={t.useCases.cases}
   />
-
-  <Roadmap
-    title={t.roadmap.title}
-    subtitle={t.roadmap.subtitle}
-    phases={t.roadmap.phases}
-  />
-
-  <section id="features" class="relative overflow-hidden py-12 bg-rpm-base">
-    <div class="absolute inset-0 -z-10 opacity-30 bg-[radial-gradient(ellipse_at_bottom_right,_var(--color-rpm-love)_0%,_transparent_45%)]" aria-hidden></div>
-    <div class="mx-auto max-w-7xl px-6">
-      <div class="grid gap-16 lg:grid-cols-2 lg:items-center">
-        <div class="space-y-6">
-          <ScrollReveal client:visible>
-            <div class="inline-flex items-center gap-2 rounded-full border border-rpm-love/30 bg-rpm-love/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-rpm-text">
-              <Heart className="h-3.5 w-3.5" />
-              {t.featurePreview.badge}
-            </div>
-          </ScrollReveal>
-          <ScrollReveal client:visible delay={0.1}>
-            <h2 class="font-display text-4xl leading-tight text-rpm-text sm:text-5xl text-balance">
-              {t.featurePreview.title}
-            </h2>
-          </ScrollReveal>
-          <ScrollReveal client:visible delay={0.2}>
-            <p class="max-w-lg text-lg text-rpm-subtle">
-              {t.featurePreview.description}
-            </p>
-          </ScrollReveal>
-          <ScrollReveal client:visible delay={0.3}>
-            <div class="flex flex-wrap gap-4">
-              <a href={`/${lng}/features`} class="inline-flex items-center gap-2 rounded-full bg-rpm-rose px-6 py-3 font-medium text-rpm-base transition hover:bg-rpm-foam hover:text-rpm-base">
-                {t.featurePreview.ctaFeatures} <ArrowRight className="h-4 w-4" />
-              </a>
-              <a href={`/${lng}/docs`} class="inline-flex items-center gap-2 rounded-full border border-rpm-highlight-med/40 bg-rpm-surface/60 px-6 py-3 font-medium text-rpm-text transition hover:border-rpm-iris hover:text-rpm-iris">
-                {t.featurePreview.ctaDocs}
-              </a>
-            </div>
-          </ScrollReveal>
-        </div>
-        <div class="relative">
-          <RotatingCard client:visible slidesText={slidesText} />
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section class="border-t border-rpm-highlight-low/60 bg-rpm-surface/30 py-12">
     <div class="mx-auto max-w-7xl px-6">
@@ -207,7 +154,9 @@ const bundledSkills = String((skillsData as { meta: { bundledSkills: number } })
   <FAQ
     title={t.faq.title}
     subtitle={t.faq.subtitle}
-    items={t.faq.items}
+    items={t.faq.items.filter((item) => item.home)}
+    moreHref={`/${lng}/faq`}
+    moreLabel={t.faq.more}
   />
 
   <section class="relative overflow-hidden py-12 bg-rpm-base">
@@ -216,23 +165,14 @@ const bundledSkills = String((skillsData as { meta: { bundledSkills: number } })
       <h2 class="font-display text-4xl text-rpm-text sm:text-5xl text-balance">{t.cta.title}</h2>
       <p class="mt-4 text-lg text-rpm-subtle">{t.cta.subtitle}</p>
       <div class="mt-10 space-y-6">
-        <a href={`/${lng}/#install`} class="inline-flex items-center gap-2 rounded-full bg-rpm-rose px-8 py-4 text-lg font-medium text-rpm-base transition hover:bg-rpm-foam hover:text-rpm-base">
+        <a href={`/${lng}/#download`} class="inline-flex items-center gap-2 rounded-full bg-rpm-rose px-8 py-4 text-lg font-medium text-rpm-base transition hover:bg-rpm-foam hover:text-rpm-base">
           {t.cta.button} <ArrowRight className="h-5 w-5" />
         </a>
       </div>
       <div id="install" class="mt-10">
-        <InstallCommand client:load />
+        <InstallCommand client:load lng={lng} />
       </div>
 
-      <!-- Desktop Downloads -->
-      <div class="mt-8">
-        <DesktopDownload />
-      </div>
-
-      <p class="mt-6 text-xs text-rpm-muted text-center">
-        The desktop app bundles its own Python runtime — no separate install needed.
-        <a href="https://github.com/Stuko0/alice-agent/releases" class="text-rpm-iris hover:underline ml-1">See all releases &rarr;</a>
-      </p>
       </div>
   </section>
 </Layout>

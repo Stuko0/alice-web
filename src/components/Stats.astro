@@ -1,21 +1,21 @@
 ---
 export interface Props {
-  stars: string;
   skills: string;
   channels: string;
+  license: string;
   labels: {
-    stars: string;
     skills: string;
     channels: string;
+    license: string;
   };
 }
 
-const { stars, skills, channels, labels } = Astro.props;
+const { skills, channels, license, labels } = Astro.props;
 
 const statItems = [
-  { value: stars, label: labels.stars, suit: "♥", color: "text-rpm-love", suitClass: "suit-heart" },
   { value: skills, label: labels.skills, suit: "♠", color: "text-rpm-iris", suitClass: "suit-spade" },
   { value: channels, label: labels.channels, suit: "♣", color: "text-rpm-gold", suitClass: "suit-club" },
+  { value: license, label: labels.license, suit: "♥", color: "text-rpm-love", suitClass: "suit-heart" },
 ];
 
 const numericValue = (value: string) => {
@@ -34,9 +34,9 @@ const numericValue = (value: string) => {
         const numeric = numericValue(stat.value);
         return (
           <div class="card-alice text-center px-8 py-8">
-            <span class:list={[`suit-watermark ${stat.suitClass}`, stat.color]}>{stat.suit}</span>
-            <span class:list={[`suit-corner suit-corner-tl ${stat.suitClass}`, stat.color]}>{stat.suit}</span>
-            <span class:list={[`suit-corner suit-corner-br ${stat.suitClass}`, stat.color]}>{stat.suit}</span>
+            <span aria-hidden class:list={[`suit-watermark ${stat.suitClass}`, stat.color]}>{stat.suit}</span>
+            <span aria-hidden class:list={[`suit-corner suit-corner-tl ${stat.suitClass}`, stat.color]}>{stat.suit}</span>
+            <span aria-hidden class:list={[`suit-corner suit-corner-br ${stat.suitClass}`, stat.color]}>{stat.suit}</span>
 
             <span
               class={`stat-number ${stat.color}`}

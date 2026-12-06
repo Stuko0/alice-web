@@ -1,5 +1,6 @@
 ---
-import { Sparkles, ArrowRight, Play } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import AliceIcon from "./icons/AliceIcon.astro";
 
 interface Props {
   badge: string;
@@ -26,7 +27,7 @@ const suits = ["♠", "♥", "♦", "♣"];
   <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-14 lg:grid-cols-2">
     <div class="space-y-8">
       <div class="inline-flex items-center gap-2 rounded-full border border-rpm-foam/40 bg-rpm-foam/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-rpm-text">
-        <Sparkles class="h-3.5 w-3.5" />
+        <AliceIcon name="key" class="h-3.5 w-3.5" />
         {badge}
         <span class="opacity-40" aria-hidden>♠</span>
       </div>
@@ -37,12 +38,12 @@ const suits = ["♠", "♥", "♦", "♣"];
         {description}
       </p>
       <div class="flex flex-wrap items-center gap-4">
-        <a href={`/${lng}/#install`} class="group inline-flex items-center gap-2 rounded-full bg-rpm-rose px-6 py-3.5 font-medium text-rpm-base transition hover:bg-rpm-foam hover:text-rpm-base">
+        <a href={`/${lng}/#download`} class="group inline-flex items-center gap-2 rounded-full bg-rpm-rose px-6 py-3.5 font-medium text-rpm-base transition hover:bg-rpm-foam hover:text-rpm-base">
           {primaryCta}
           <ArrowRight class="h-4 w-4 transition group-hover:translate-x-1" />
         </a>
-        <a href={`/${lng}/features`} class="inline-flex items-center gap-2 rounded-full border border-rpm-highlight-med/40 bg-rpm-surface/60 px-6 py-3.5 font-medium text-rpm-text transition hover:border-rpm-iris hover:text-rpm-iris">
-          <Play class="h-4 w-4" />
+        <a href={`/${lng}/#showcase`} class="inline-flex items-center gap-2 rounded-full border border-rpm-highlight-med/40 bg-rpm-surface/60 px-6 py-3.5 font-medium text-rpm-text transition hover:border-rpm-iris hover:text-rpm-iris">
+          <AliceIcon name="play" class="h-4 w-4" />
           {secondaryCta}
         </a>
       </div>

@@ -2,7 +2,8 @@
 import Layout from "../../components/Layout.astro";
 import { SkillsCatalog } from "../../components/SkillsCatalog";
 import { ScrollReveal } from "../../components/ScrollReveal";
-import { Layers, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import AliceIcon from "../../components/icons/AliceIcon.astro";
 import { getT } from "../../i18n.server";
 import skillsData from "../../../public/api/skills.json";
 
@@ -33,14 +34,14 @@ const title = `${t.skillsPage.title} — Alice Agent`;
 
     <div class="relative mx-auto max-w-4xl px-6 text-center">
       <div class="header-ornate">
-        <span class="suit-spade">♠</span>
+        <span aria-hidden class="suit-spade">♠</span>
         <span class="line" style="background: linear-gradient(90deg, transparent, var(--color-rpm-foam))"></span>
-        <span class="suit-diamond">♦</span>
+        <span aria-hidden class="suit-diamond">♦</span>
         <span class="line" style="background: linear-gradient(90deg, var(--color-rpm-foam), transparent)"></span>
-        <span class="suit-spade">♠</span>
+        <span aria-hidden class="suit-spade">♠</span>
       </div>
       <div class="inline-flex items-center gap-2 rounded-full border border-rpm-foam/30 bg-rpm-foam/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-rpm-text">
-        <Layers class="h-3.5 w-3.5" />
+        <AliceIcon name="cards" class="h-3.5 w-3.5" />
         {t.skillsPage.badge}
         <span class="opacity-40" aria-hidden>♠</span>
       </div>
@@ -95,9 +96,9 @@ const title = `${t.skillsPage.title} — Alice Agent`;
       <!-- More skills -->
       <ScrollReveal client:visible>
         <div class="card-alice border-suit-club bg-suit-club mt-12">
-          <span class="suit-watermark suit-club">♣</span>
-          <span class="suit-corner suit-corner-tl suit-club">♣</span>
-          <span class="suit-corner suit-corner-br suit-club">♣</span>
+          <span aria-hidden class="suit-watermark suit-club">♣</span>
+          <span aria-hidden class="suit-corner suit-corner-tl suit-club">♣</span>
+          <span aria-hidden class="suit-corner suit-corner-br suit-club">♣</span>
           <div class="p-8 pt-14">
             <h2 class="font-display text-2xl text-rpm-text">{t.skillsPage.moreTitle}</h2>
             <p class="mt-4 max-w-2xl text-sm leading-relaxed text-rpm-subtle">{t.skillsPage.moreDesc}</p>

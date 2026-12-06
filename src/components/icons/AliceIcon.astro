@@ -1,0 +1,24 @@
+---
+import { ALICE_ICONS, ALICE_ICON_VIEWBOX, type AliceIconName } from "./alice-icons";
+
+interface Props {
+  name: AliceIconName;
+  class?: string;
+  strokeWidth?: number;
+}
+
+const { name, class: className, strokeWidth = 1.5 } = Astro.props;
+---
+
+<svg
+  viewBox={ALICE_ICON_VIEWBOX}
+  class={className}
+  fill="none"
+  stroke="currentColor"
+  stroke-width={strokeWidth}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+  set:html={ALICE_ICONS[name]}
+/>

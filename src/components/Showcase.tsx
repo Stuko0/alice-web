@@ -1,12 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Terminal, LayoutDashboard, Columns3, ArrowRight, ImageOff } from "lucide-react";
+import { ArrowRight, ImageOff } from "lucide-react";
+import { AliceIcon } from "./icons/AliceIcon";
+import type { AliceIconName } from "./icons/alice-icons";
 
 export interface ShowcaseTab {
-  id: "tui" | "dashboard" | "kanban";
+  id: "demo" | "tui" | "dashboard" | "kanban";
   label: string;
   caption: string;
   src: string;
+  /** Static fallback shown when the visitor asks for reduced motion. */
+  poster?: string;
   alt: string;
   href: string;
 }
@@ -20,11 +24,12 @@ interface ShowcaseProps {
   fallback: string;
 }
 
-const tabIcons = {
-  tui: Terminal,
-  dashboard: LayoutDashboard,
-  kanban: Columns3,
-} as const;
+const tabIcons: Record<ShowcaseTab["id"], AliceIconName> = {
+  demo: "play",
+  tui: "terminal",
+  dashboard: "mirror",
+  kanban: "cards",
+};
 
 function FallbackPreview({ id, label }: { id: ShowcaseTab["id"]; label: string }) {
   return (
@@ -36,7 +41,7 @@ function FallbackPreview({ id, label }: { id: ShowcaseTab["id"]; label: string }
         <span className="ml-2 text-[10px] uppercase tracking-widest text-rpm-muted">{label}</span>
       </div>
 
-      {id === "tui" && (
+      {(id === "demo" || id === "tui") && (
         <div className="flex-1 space-y-2 p-5 font-mono text-[11px] leading-relaxed text-rpm-subtle sm:text-xs">
           <p><span className="text-rpm-foam">alice</span> <span className="text-rpm-muted">&gt;</span> review the failing tests and open a PR</p>
           <p className="text-rpm-muted">┊ terminal · pytest -q</p>
@@ -103,7 +108,7 @@ export function Showcase({ badge, title, subtitle, tabs, cta, fallback }: Showca
 
   if (!current) return null;
 
-  const Icon = tabIcons[current.id];
+  const icon = tabIcons[current.id];
 
   return (
     <section id="showcase" className="relative overflow-hidden bg-rpm-surface/20 py-12">
@@ -113,14 +118,14 @@ export function Showcase({ badge, title, subtitle, tabs, cta, fallback }: Showca
       <div className="mx-auto max-w-7xl px-6">
         <div className="mb-6 text-center">
           <div className="header-ornate">
-            <span className="suit-spade">♠</span>
-            <span className="line" style={{ background: "linear-gradient(90deg, transparent, var(--color-rpm-foam))" }} />
-            <span className="suit-heart">♥</span>
+            <span aria-hidden className="suit-spade">♠</span>
             <span className="line" style={{ background: "linear-gradient(90deg, var(--color-rpm-foam), transparent)" }} />
-            <span className="suit-spade">♠</span>
+            <span aria-hidden className="suit-heart">♥</span>
+            <span className="line" style={{ background: "linear-gradient(90deg, var(--color-rpm-foam), transparent)" }} />
+            <span aria-hidden className="suit-spade">♠</span>
           </div>
           <span className="inline-flex items-center gap-2 rounded-full border border-rpm-foam/30 bg-rpm-foam/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-rpm-text">
-            <Terminal className="h-3.5 w-3.5" />
+            <AliceIcon name="terminal" className="h-4 w-4" />
             {badge}
           </span>
           <h2 className="mt-5 font-display text-3xl text-rpm-text sm:text-4xl text-balance">{title}</h2>
@@ -129,7 +134,6 @@ export function Showcase({ badge, title, subtitle, tabs, cta, fallback }: Showca
 
         <div className="flex flex-wrap items-center justify-center gap-2">
           {tabs.map((tab) => {
-            const TabIcon = tabIcons[tab.id];
             const isActive = tab.id === active;
             return (
               <button
@@ -143,7 +147,7 @@ export function Showcase({ badge, title, subtitle, tabs, cta, fallback }: Showca
                     : "border-rpm-highlight-med/40 bg-rpm-surface/40 text-rpm-subtle hover:border-rpm-iris/40 hover:text-rpm-text"
                 }`}
               >
-                <TabIcon className="h-3.5 w-3.5" />
+                <AliceIcon name={tabIcons[tab.id]} className="h-4 w-4" />
                 {tab.label}
               </button>
             );
@@ -155,9 +159,7 @@ export function Showcase({ badge, title, subtitle, tabs, cta, fallback }: Showca
             layout
             className="card-alice border-suit-spade bg-suit-spade"
           >
-            <span className="suit-watermark suit-spade">♠</span>
-            <span className="suit-corner suit-corner-tl suit-spade">♠</span>
-            <span className="suit-corner suit-corner-br suit-spade">♠</span>
+            <span aria-hidden className="suit-watermark suit-spade">♠</span>
             <div className="p-4 pt-12">
               <AnimatePresence mode="wait">
                 <motion.div
@@ -170,16 +172,26 @@ export function Showcase({ badge, title, subtitle, tabs, cta, fallback }: Showca
                   {failed[current.id] ? (
                     <FallbackPreview id={current.id} label={fallback} />
                   ) : (
-                    <img
-                      ref={imageRef}
-                      src={current.src}
-                      alt={current.alt}
-                      width="1200"
-                      height="750"
-                      loading="lazy"
-                      onError={() => setFailed((prev) => ({ ...prev, [current.id]: true }))}
-                      className="w-full rounded-xl border border-rpm-highlight-med/40 bg-rpm-base object-contain"
-                    />
+                    <picture>
+                      {current.id === "demo" && current.poster ? (
+                        <>
+                          <source media="(max-width: 640px)" srcSet={current.poster} />
+                          <source media="(prefers-reduced-motion: reduce)" srcSet={current.poster} />
+                        </>
+                      ) : null}
+                      <img
+                        ref={imageRef}
+                        src={current.src}
+                        alt={current.alt}
+                        width="1200"
+                        height="750"
+                        loading="lazy"
+                        decoding="async"
+                        fetchPriority="low"
+                        onError={() => setFailed((prev) => ({ ...prev, [current.id]: true }))}
+                        className="w-full rounded-xl border border-rpm-highlight-med/40 bg-rpm-base object-contain"
+                      />
+                    </picture>
                   )}
                 </motion.div>
               </AnimatePresence>
@@ -189,7 +201,7 @@ export function Showcase({ badge, title, subtitle, tabs, cta, fallback }: Showca
           <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
             <div className="max-w-2xl space-y-3">
               <div className="inline-flex items-center gap-2 rounded-full border border-rpm-love/30 bg-rpm-love/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-rpm-love">
-                <Icon className="h-3.5 w-3.5" />
+                <AliceIcon name={icon} className="h-4 w-4" />
                 {current.label}
               </div>
               <h3 className="font-display text-2xl text-rpm-text text-balance">{current.label}</h3>

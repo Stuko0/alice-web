@@ -1,12 +1,12 @@
 ---
-import { Download, Apple, Monitor, Terminal, ShieldCheck, Command } from "lucide-react";
+import { Download, Apple, Monitor, Terminal, ShieldCheck, Command, Clock3 } from "lucide-react";
 import { getLatestRelease } from "../lib/releases";
+import { getT } from "../i18n.server";
 
+const lng = (Astro.currentLocale ?? "es") as "es" | "en" | "it";
+const t = getT(lng).download;
 const release = await getLatestRelease();
 
-// Windows: the installer bundles the shell + Python runtime + agent tree, so
-// it is the primary download. The portable pair (shell + resources.zip) stays
-// available for advanced users and is what older releases shipped.
 const winPrimary = release.windowsInstaller ?? release.windowsPortable;
 const winSecondary = release.windowsInstaller ? release.windowsPortable : null;
 
@@ -15,25 +15,30 @@ const winPrimarySize = mb(winPrimary?.size ?? null);
 const linuxSize = mb(release.linuxCli?.size ?? null);
 ---
 
-<div class="mt-8 w-full max-w-2xl">
-  <p class="mb-5 text-center text-sm font-medium uppercase tracking-widest text-rpm-muted">
-    <span class="inline-flex items-center gap-2">
-      <span class="h-px w-8 bg-rpm-highlight-med"></span>
-      Download the desktop app
-      <span class="h-px w-8 bg-rpm-highlight-med"></span>
-    </span>
-  </p>
+<div class="w-full max-w-3xl">
+  <div class="mb-6 text-center">
+    <div class="header-ornate">
+      <span aria-hidden class="suit-spade">♠</span>
+      <span class="line" style="background: linear-gradient(90deg, transparent, var(--color-rpm-iris))"></span>
+      <span aria-hidden class="suit-heart">♥</span>
+      <span class="line" style="background: linear-gradient(90deg, var(--color-rpm-iris), transparent)"></span>
+      <span aria-hidden class="suit-spade">♠</span>
+    </div>
+    <h2 class="font-display text-3xl text-rpm-text sm:text-4xl text-balance">{t.title}</h2>
+    <p class="mt-2 text-sm text-rpm-muted">{t.subtitle}</p>
+  </div>
 
-  <div class="grid grid-cols-3 gap-3">
-    <!-- macOS: no prebuilt artifact in the release pipeline yet -->
-    <div class="flex flex-col items-center gap-2 rounded-xl border border-rpm-highlight-med/30 bg-rpm-surface/60 px-4 py-4 text-center opacity-80">
+  <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+    <!-- macOS: shipping very soon; terminal remains available -->
+    <div class="flex flex-col items-center gap-2 rounded-xl border border-rpm-highlight-med/30 bg-rpm-surface/60 px-4 py-4 text-center">
       <Apple class="h-6 w-6 text-rpm-muted" />
-      <span class="text-xs font-medium text-rpm-muted">macOS</span>
-      <a
-        href="#install"
-        class="text-[10px] font-medium text-rpm-iris underline-offset-2 hover:underline"
-      >
-        Instalar por comandos
+      <span class="text-xs font-medium text-rpm-text">macOS</span>
+      <span class="inline-flex items-center gap-1 rounded-full border border-rpm-iris/30 bg-rpm-iris/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-rpm-iris">
+        <Clock3 class="h-3 w-3" />
+        {t.macosSoon}
+      </span>
+      <a href="#install" class="text-[10px] text-rpm-muted underline-offset-2 hover:text-rpm-iris hover:underline">
+        {t.installViaCommands}
       </a>
     </div>
 
@@ -50,7 +55,7 @@ const linuxSize = mb(release.linuxCli?.size ?? null);
           data-alice-release={release.live ? "windows" : undefined}
         >
           <Download class="h-3 w-3" />
-          {release.hasWindowsInstaller ? "Instalador" : "Descargar"}
+          {release.hasWindowsInstaller ? t.installer : t.download}
           {winPrimarySize ? <span class="font-normal opacity-70">· {winPrimarySize}</span> : null}
         </a>
         <span class="text-[10px] text-rpm-muted">v<span data-alice-version>{release.version}</span></span>
@@ -60,9 +65,9 @@ const linuxSize = mb(release.linuxCli?.size ?? null);
             target="_blank"
             rel="noopener noreferrer"
             class="text-[9px] text-rpm-muted/80 underline-offset-2 hover:text-rpm-love hover:underline"
-            title={`${winSecondary.name} (necesita resources.zip)`}
+            title={t.portableHint}
           >
-            portable (.exe)
+            {t.portable}
           </a>
         ) : null}
         {release.windowsInstaller?.sha256Url ? (
@@ -71,7 +76,7 @@ const linuxSize = mb(release.linuxCli?.size ?? null);
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex items-center gap-1 text-[9px] text-rpm-muted/70 hover:text-rpm-love"
-            title="Verificar la descarga"
+            title={t.verify}
           >
             <ShieldCheck class="h-2.5 w-2.5" />
             SHA-256
@@ -81,9 +86,9 @@ const linuxSize = mb(release.linuxCli?.size ?? null);
     ) : (
       <div class="flex flex-col items-center gap-2 rounded-xl border border-rpm-highlight-med/30 bg-rpm-surface/60 px-4 py-4 text-center opacity-80">
         <Monitor class="h-6 w-6 text-rpm-muted" />
-        <span class="text-xs font-medium text-rpm-muted">Windows</span>
+        <span class="text-xs font-medium text-rpm-text">Windows</span>
         <a href="#install" class="text-[10px] font-medium text-rpm-iris underline-offset-2 hover:underline">
-          Instalar por comandos
+          {t.installViaCommands}
         </a>
       </div>
     )}
@@ -105,21 +110,23 @@ const linuxSize = mb(release.linuxCli?.size ?? null);
         </a>
         <span class="text-[10px] text-rpm-muted">v<span data-alice-version>{release.version}</span></span>
         <a href="#install" class="text-[9px] text-rpm-muted/80 underline-offset-2 hover:text-rpm-pine hover:underline">
-          o instalar completo
+          {t.orFullInstall}
         </a>
       </div>
     ) : (
       <div class="flex flex-col items-center gap-2 rounded-xl border border-rpm-highlight-med/30 bg-rpm-surface/60 px-4 py-4 text-center opacity-80">
         <Terminal class="h-6 w-6 text-rpm-muted" />
-        <span class="text-xs font-medium text-rpm-muted">Linux</span>
+        <span class="text-xs font-medium text-rpm-text">Linux</span>
         <a href="#install" class="text-[10px] font-medium text-rpm-iris underline-offset-2 hover:underline">
-          Instalar por comandos
+          {t.installViaCommands}
         </a>
       </div>
     )}
   </div>
 
-  <p class="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-[10px] text-rpm-muted">
+  <p class="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-[10px] text-rpm-muted">
+    <span>{t.bundledRuntime}</span>
+    <span class="opacity-40">·</span>
     <a
       href={release.pageUrl}
       target="_blank"
@@ -127,20 +134,11 @@ const linuxSize = mb(release.linuxCli?.size ?? null);
       class="inline-flex items-center gap-1 hover:text-rpm-text"
     >
       <Command class="h-3 w-3" />
-      Release {release.tag}
+      {t.allReleases}
     </a>
-    <span class="opacity-40">·</span>
-    <span>Instalación completa (CLI + desktop) en la terminal, abajo</span>
   </p>
 </div>
 
-<!--
-  Progressive enhancement: the hrefs above already resolve to
-  `releases/latest/download/<asset>`, so they are fresh without a rebuild. This
-  script only refreshes the printed version (and, if a release renamed an
-  asset, repoints the Windows link) from the live API. Any failure leaves the
-  build-time values untouched.
--->
 <script>
   (async () => {
     const REPO = "Stuko0/alice-agent";
@@ -152,24 +150,23 @@ const linuxSize = mb(release.linuxCli?.size ?? null);
       const rel = await res.json();
       const tag: string = rel?.tag_name ?? "";
       if (!tag) return;
-
       const version = tag.replace(/^v/, "");
       document.querySelectorAll<HTMLElement>("[data-alice-version]").forEach((el) => {
         el.textContent = version;
       });
-
       const assets: Array<{ name: string }> = rel?.assets ?? [];
       const names = assets.map((a) => a.name);
       const latest = `https://github.com/${REPO}/releases/latest/download`;
-      const installer = names.find((n) => n === "alice-desktop-amd64-installer.exe") ?? names.find((n) => /installer.*\.exe$/i.test(n));
-
+      const installer =
+        names.find((n) => n === "alice-desktop-amd64-installer.exe") ??
+        names.find((n) => /installer.*\.exe$/i.test(n));
       if (installer) {
         document.querySelectorAll<HTMLAnchorElement>('[data-alice-release="windows"]').forEach((a) => {
           a.href = `${latest}/${installer}`;
         });
       }
     } catch {
-      /* keep the build-time links */
+      /* keep build-time values */
     }
   })();
 </script>

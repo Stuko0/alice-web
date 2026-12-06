@@ -2,13 +2,13 @@ import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
+  BookOpen,
   CalendarDays,
   Check,
   Clock,
   Copy,
   Mail,
   Search,
-  Sparkles,
   Sun,
   Terminal,
 } from "lucide-react";
@@ -67,7 +67,7 @@ const categoryIcons: Record<string, typeof Sun> = {
   daily: Sun,
   weekly: CalendarDays,
   email: Mail,
-  general: Sparkles,
+  general: BookOpen,
 };
 
 function deliveryTargets(blueprint: Blueprint): string[] {
@@ -148,7 +148,7 @@ export function BlueprintsGrid({ blueprints, labels }: BlueprintsGridProps) {
             {labels.all} ({blueprints.length})
           </button>
           {categories.map(([cat, n]) => {
-            const Icon = categoryIcons[cat] ?? Sparkles;
+            const Icon = categoryIcons[cat] ?? BookOpen;
             return (
               <button
                 key={cat}
@@ -186,7 +186,7 @@ export function BlueprintsGrid({ blueprints, labels }: BlueprintsGridProps) {
             const colorCls = suitColors[idx];
             const borderCls = suitBorders[idx];
             const bgCls = suitBgs[idx];
-            const CategoryIcon = categoryIcons[bp.category] ?? Sparkles;
+            const CategoryIcon = categoryIcons[bp.category] ?? BookOpen;
             const targets = deliveryTargets(bp);
             const isCopied = copied === bp.key;
             return (
@@ -199,9 +199,9 @@ export function BlueprintsGrid({ blueprints, labels }: BlueprintsGridProps) {
                 whileHover={{ y: -4 }}
                 className={`card-alice ${borderCls} ${bgCls}`}
               >
-                <span className={`suit-watermark ${colorCls}`}>{suit}</span>
-                <span className={`suit-corner suit-corner-tl ${colorCls}`}>{suit}</span>
-                <span className={`suit-corner suit-corner-br ${colorCls}`}>{suit}</span>
+                <span aria-hidden className={`suit-watermark ${colorCls}`}>{suit}</span>
+                <span aria-hidden className={`suit-corner suit-corner-tl ${colorCls}`}>{suit}</span>
+                <span aria-hidden className={`suit-corner suit-corner-br ${colorCls}`}>{suit}</span>
                 <div className="flex h-full flex-col p-6 pt-12">
                   <div className="mb-3 flex flex-wrap items-center gap-2">
                     <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${borderCls} ${colorCls}`}>

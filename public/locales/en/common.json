@@ -9,15 +9,19 @@
     "skills": "Skills",
     "models": "Models",
     "automation": "Automation",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "download": "Download",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "hero": {
     "badge": "Open Source • MIT License",
-    "title": "Your AI teammate, on your machine",
-    "description": "Alice Agent runs locally, remembers context, and handles code, tasks, and creativity without sending your workflow to the cloud.",
+    "title": "Your personal assistant. On your machine. With memory.",
+    "description": "Alice lives on your computer, remembers what you tell her, and helps with email, your calendar, documents, and the tasks you never get to. Your data stays with you.",
     "terminal": "Terminal",
-    "primaryCta": "Install in 30 seconds",
-    "secondaryCta": "See what it does"
+    "primaryCta": "Download Alice",
+    "secondaryCta": "See a demo",
+    "metaTitle": "Alice Agent — Your personal assistant with memory"
   },
   "platforms": {
     "title": "Download for your system",
@@ -46,8 +50,8 @@
     }
   },
   "featuresGrid": {
-    "title": "Built for makers",
-    "subtitle": "Every capability solves a real problem: memory, channels, automation, and code — no cloud lock-in."
+    "title": "What Alice does for you",
+    "subtitle": "Memory, channels, automation and code — without locking you to the cloud."
   },
   "features": {
     "persistentMemory": "Persistent memory",
@@ -75,197 +79,103 @@
     "multiChannel": "Multi-channel",
     "multiChannelDesc": "The same memory and skills across Telegram, Discord, Slack, WhatsApp, and 20+ platforms."
   },
-  "why": {
-    "title": "Why developers choose Alice",
-    "subtitle": "Less context switching. More shipped work.",
-    "without": "Without Alice",
-    "with": "With Alice",
-    "rows": [
-      {
-        "without": "Copy-paste prompts between browser and terminal",
-        "with": "One CLI for chat, code, and automation"
-      },
-      {
-        "without": "Lose context every time you restart a session",
-        "with": "Persistent memory across projects and sessions"
-      },
-      {
-        "without": "Pay subscriptions for ten different tools",
-        "with": "Open source, runs locally, extensible with skills"
-      },
-      {
-        "without": "Write glue scripts that break next week",
-        "with": "Reliable agents with sandboxed execution"
-      }
-    ]
-  },
-  "how": {
-    "title": "Get started in three steps",
-    "subtitle": "From install to first task in under a minute.",
-    "steps": [
-      {
-        "number": "01",
-        "title": "Install",
-        "desc": "Run the one-line installer for macOS, Windows or Linux."
-      },
-      {
-        "number": "02",
-        "title": "Configure",
-        "desc": "Point Alice at your model provider and optional skills."
-      },
-      {
-        "number": "03",
-        "title": "Delegate",
-        "desc": "Ask, code, automate, or create. Alice remembers and executes."
-      }
-    ]
-  },
   "useCases": {
-    "title": "What you can build",
-    "subtitle": "From small automations to complex creative projects.",
+    "title": "What you can hand off today",
+    "subtitle": "From email and calendar to creative projects.",
     "cases": [
       {
-        "icon": "Terminal",
-        "title": "Dev workflows",
-        "desc": "Refactor code, write tests, review PRs, and manage infrastructure from a single chat interface."
+        "icon": "envelope",
+        "title": "Email and calendar",
+        "desc": "Summarize what matters, draft replies, and plan your week without ten open tabs."
       },
       {
-        "icon": "Palette",
-        "title": "Creative assets",
-        "desc": "Generate images, ASCII art, copy, diagrams, and polished HTML artifacts on demand."
+        "icon": "quill",
+        "title": "Documents and research",
+        "desc": "Read, compare, and summarize PDFs, contracts, or articles; keep what matters."
       },
       {
-        "icon": "Calendar",
+        "icon": "watch",
         "title": "Automations",
-        "desc": "Schedule cron jobs, reminders, and pipelines that run in the background while you focus."
+        "desc": "Reminders, reports, and scheduled tasks that keep running while you live."
       },
       {
-        "icon": "Shield",
-        "title": "Safe experimentation",
-        "desc": "Run tasks in isolated subagents so bad ideas never break your main environment."
+        "icon": "key",
+        "title": "Code and projects",
+        "desc": "When you want to go further: refactor, write tests, and review PRs from the same chat."
       }
     ]
   },
   "faq": {
-    "title": "Questions? Answered.",
+    "title": "Frequently asked questions",
     "subtitle": "Everything you need to know before installing.",
     "items": [
       {
         "q": "Is Alice free?",
-        "a": "Yes. Alice is open source under the MIT license and free to use, modify, and self-host."
+        "a": "Yes. Alice is open source under the MIT license and free to use, modify, and self-host.",
+        "home": true
       },
       {
         "q": "Does it run locally?",
-        "a": "The agent core runs on your machine. You choose which model provider to connect; your data never has to leave your system unless you configure external APIs."
+        "a": "The agent core runs on your machine. You choose which model provider to connect; your data never has to leave your system unless you configure external APIs.",
+        "home": true
       },
       {
         "q": "Do I need to know how to code?",
-        "a": "A little. Alice is built for developers and technical makers who want a programmable assistant."
+        "a": "A little. Alice is built for developers and technical makers who want a programmable assistant.",
+        "home": true
       },
       {
         "q": "Can I add my own skills?",
-        "a": "Absolutely. Skills are plain code and configuration files. Add integrations, cron jobs, memory sources, or custom tools."
+        "a": "Absolutely. Skills are plain code and configuration files. Add integrations, cron jobs, memory sources, or custom tools.",
+        "home": true
       },
       {
         "q": "Which models are supported?",
-        "a": "Any model reachable via API: OpenAI, Anthropic, local Ollama / llama.cpp, OpenRouter, and more through the gateway."
+        "a": "Any model reachable via API: OpenAI, Anthropic, local Ollama / llama.cpp, OpenRouter, and more through the gateway.",
+        "home": true
       },
       {
         "q": "How is this different from other agents?",
-        "a": "Alice is local-first, memory-persistent, and designed to be extended by you, not locked behind a SaaS subscription."
+        "a": "Alice is local-first, memory-persistent, and designed to be extended by you, not locked behind a SaaS subscription.",
+        "home": true
       },
       {
         "q": "Does it work offline or with local models?",
-        "a": "Yes. Alice runs with Ollama, llama.cpp, vLLM, or any OpenAI-compatible server. No cloud, no API keys."
+        "a": "Yes. Alice runs with Ollama, llama.cpp, vLLM, or any OpenAI-compatible server. No cloud, no API keys.",
+        "home": false
       },
       {
         "q": "Is my data sent anywhere?",
-        "a": "Only if you use a remote provider (OpenRouter, OpenAI, Anthropic...). With local models nothing leaves your machine. Sessions and memory live in ~/.alice/."
+        "a": "Only if you use a remote provider (OpenRouter, OpenAI, Anthropic...). With local models nothing leaves your machine. Sessions and memory live in ~/.alice/.",
+        "home": true
       },
       {
         "q": "How much does Alice cost?",
-        "a": "Alice is free and open source (MIT). You only pay for the model usage you choose — or nothing with local models."
+        "a": "Alice is free and open source (MIT). You only pay for the model usage you choose — or nothing with local models.",
+        "home": false
       },
       {
         "q": "Can I use it in my own Python project?",
-        "a": "Yes. Alice works as a library: import the agent and run prompts programmatically from your code."
+        "a": "Yes. Alice works as a library: import the agent and run prompts programmatically from your code.",
+        "home": false
       },
       {
         "q": "What's the difference between memory and skills?",
-        "a": "Memory stores facts across sessions (who you are, your preferences). Skills are procedure documents the agent creates or installs to repeat workflows."
+        "a": "Memory stores facts across sessions (who you are, your preferences). Skills are procedure documents the agent creates or installs to repeat workflows.",
+        "home": false
       },
       {
         "q": "Can multiple people or profiles use it?",
-        "a": "Each profile has its own memory, sessions, and skills. You can run several isolated agents on the same machine — even on the same repo with git worktrees."
+        "a": "Each profile has its own memory, sessions, and skills. You can run several isolated agents on the same machine — even on the same repo with git worktrees.",
+        "home": true
       }
-    ]
+    ],
+    "more": "See all questions"
   },
   "cta": {
-    "title": "Ready to meet your new teammate?",
-    "subtitle": "Install Alice in one command and start delegating.",
-    "button": "Get Alice now"
-  },
-  "roadmap": {
-    "title": "Strategic Roadmap",
-    "subtitle": "From personal CLI to enterprise-ready multimodal workspace — here’s what’s coming.",
-    "phases": [
-      {
-        "phase": "Phase 1",
-        "objective": "Premium Local-First Workspace & Advanced Visual Interfaces",
-        "items": [
-          "UI/UX overhaul with theming engine (Rosé Pine, dynamic layouts, Spaces profiles)",
-          "Local LLM auto-discovery — detect Ollama, LM Studio with one-click model pull",
-          "Interactive widgets — charts, sortable tables, zoomable Mermaid diagrams",
-          "Visual workflow builder with React Flow — drag & drop skills into node graphs",
-          "In-app plugin & skill marketplace to download community workflows"
-        ]
-      },
-      {
-        "phase": "Phase 2",
-        "objective": "Event-Driven Proactivity",
-        "items": [
-          "Event engine core — Alice listens instead of waiting for prompts",
-          "File system watcher + local webhook server for GitHub, Jira events",
-          "System monitor — agent alerts on CPU/RAM spikes or network changes",
-          "System tray pulse + notification center for agent-initiated actions",
-          "Configurable proactivity levels: Silent / Alert-Only / Autonomous"
-        ]
-      },
-      {
-        "phase": "Phase 3",
-        "objective": "The Team Agent — B2B & Enterprise Collaboration",
-        "items": [
-          "Alice Server: FastAPI backend with shared session store and vector DB",
-          "Enterprise SSO (OIDC/SAML) + RBAC engine with tool-to-role mapping",
-          "Immutable audit logs for every tool execution across the organization",
-          "Channels view (like Slack) with WebSocket real-time sync",
-          "Agent-to-agent protocol — local Alice delegates to cloud Alice"
-        ]
-      },
-      {
-        "phase": "Phase 4",
-        "objective": "Continuous Multimodal Observation",
-        "items": [
-          "Screen awareness via Electron desktopCapturer with frame-diffing",
-          "OS accessibility API reading — extract text without heavy OCR",
-          "Ambient VAD + local whisper.cpp transcription",
-          "Voice interrupt — speak to stop agent generation",
-          "Privacy hardware toggle + configurable denylists for sensitive apps"
-        ]
-      },
-      {
-        "phase": "Phase 5",
-        "objective": "Ecosystem & Developer Experience Expansion",
-        "items": [
-          "Mobile companion app (React Native) — notifications, voice commands, session browsing on the go",
-          "Formal Plugin SDK — CLI scaffolding (‘alice plugin create’), docs, and templates for third-party developers",
-          "Native Git integration — auto-commit agent changes, changelog generation, draft PR summaries",
-          "Local observability dashboard — token usage, session analytics, live agent logs, cost tracking",
-          "Local multi-modal RAG — drop PDFs, images, or codebases and query over them without uploading anywhere",
-          "Full voice-first mode — complete voice-to-voice conversation with local whisper.cpp + edge-tts"
-        ]
-      }
-    ]
+    "title": "Shall we begin?",
+    "subtitle": "Download Alice and try it on a real task. No account, no card.",
+    "button": "Download Alice"
   },
   "docs": {
     "badge": "Documentation",
@@ -394,7 +304,16 @@
     "madeWith": "Made with",
     "by": "by",
     "product": "Product",
-    "resources": "Resources"
+    "resources": "Resources",
+    "tagline": "Alice Agent is your personal assistant: memory, tasks, and a little everyday magic. Inspired by Alice's world and the hearts that keep secrets.",
+    "resourcesLinks": {
+      "gettingStarted": "Getting Started",
+      "skillsCatalog": "Skills Catalog",
+      "cliReference": "CLI Reference",
+      "faqTroubleshooting": "FAQ & Troubleshooting",
+      "blog": "Blog"
+    },
+    "communityNote": "Open source under MIT. Contributions welcome."
   },
   "blog": {
     "subtitle": "Insights on AI agents, local-first architecture, and building with Alice."
@@ -501,23 +420,77 @@
   "stats": {
     "stars": "GitHub Stars",
     "skills": "Bundled skills",
-    "channels": "Channels"
+    "channels": "Channels",
+    "license": "License"
   },
   "showcase": {
     "badge": "Real product",
     "title": "See it in action",
-    "subtitle": "Screenshots of the agent you are about to install: terminal chat, web dashboard, and Kanban board.",
+    "subtitle": "Chat, sessions, and the Kanban board. Real captures of the product you are about to install.",
     "tabs": {
-      "tui": "TUI / Chat",
+      "tui": "Chat",
       "dashboard": "Dashboard",
-      "kanban": "Kanban"
+      "kanban": "Kanban",
+      "demo": "Demo"
     },
     "captions": {
-      "tui": "Terminal with banner, loaded skills, tools, and session status.",
+      "tui": "A real chat with Alice: give it a task and follow the tool activity.",
       "dashboard": "Sessions, channels, skills, MCP, and webhooks from the browser.",
-      "kanban": "Multi-agent work coordinated on a SQLite board."
+      "kanban": "Multi-agent work coordinated on a SQLite board.",
+      "demo": "Nine seconds across chat, sessions and the Kanban board."
     },
     "viewFeatures": "View all capabilities",
     "fallback": "Preview coming soon."
+  },
+  "download": {
+    "title": "Download Alice",
+    "subtitle": "Pick how you want to start. No account, no subscription.",
+    "macosSoon": "Very soon",
+    "installViaCommands": "Install via commands",
+    "installer": "Installer",
+    "download": "Download",
+    "portable": "Portable build",
+    "portableHint": "Shell + resources.zip for advanced users",
+    "verify": "Verify the download (SHA-256)",
+    "orFullInstall": "or full install",
+    "bundledRuntime": "The desktop app bundles its own runtime — nothing else to install.",
+    "allReleases": "All releases"
+  },
+  "start": {
+    "title": "Get started in three steps",
+    "subtitle": "From download to your first task in under a minute.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Download",
+        "desc": "Install the desktop app or use the terminal command. No account."
+      },
+      {
+        "number": "02",
+        "title": "Connect",
+        "desc": "Pick your model provider and the skills you want."
+      },
+      {
+        "number": "03",
+        "title": "Delegate",
+        "desc": "Give it a real task: email, calendar, documents or code."
+      }
+    ],
+    "without": "Without Alice",
+    "with": "With Alice",
+    "rows": [
+      {
+        "without": "Switch apps for every task",
+        "with": "Email, calendar, documents and code in one place"
+      },
+      {
+        "without": "Repeat your context in every conversation",
+        "with": "Persistent memory: it remembers what you told it"
+      },
+      {
+        "without": "Tasks that never get finished",
+        "with": "Scheduled tasks that keep running"
+      }
+    ]
   }
 }

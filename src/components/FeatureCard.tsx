@@ -1,9 +1,6 @@
 import { motion } from "framer-motion";
-import { Brain, Eye, Heart, Clock, Shield, Sparkles, Terminal, Globe, MessageSquare, Music, Palette, Code } from "lucide-react";
-
-const icons: Record<string, any> = {
-  Brain, Eye, Heart, Clock, Shield, Sparkles, Terminal, Globe, MessageSquare, Music, Palette, Code,
-};
+import { AliceIcon } from "./icons/AliceIcon";
+import type { AliceIconName } from "./icons/alice-icons";
 
 const suits = ["♠", "♥", "♦", "♣"];
 const suitColors = ["suit-spade", "suit-heart", "suit-diamond", "suit-club"];
@@ -13,13 +10,12 @@ const suitBgs = ["bg-suit-spade", "bg-suit-heart", "bg-suit-diamond", "bg-suit-c
 interface FeatureCardProps {
   title: string;
   description: string;
-  iconName: string;
+  iconName: AliceIconName;
   color?: string;
   index?: number;
 }
 
 export function FeatureCard({ title, description, iconName, index = 0 }: FeatureCardProps) {
-  const Icon = icons[iconName] || Brain;
   const i = index % 4;
   const suit = suits[i];
   const colorCls = suitColors[i];
@@ -37,12 +33,10 @@ export function FeatureCard({ title, description, iconName, index = 0 }: Feature
       className={`card-alice ${borderCls} ${bgCls}`}
       style={{ transform: tilt }}
     >
-      <span className={`suit-watermark ${colorCls}`}>{suit}</span>
-      <span className={`suit-corner suit-corner-tl ${colorCls}`}>{suit}</span>
-      <span className={`suit-corner suit-corner-br ${colorCls}`}>{suit}</span>
+      <span aria-hidden className={`suit-watermark ${colorCls}`}>{suit}</span>
       <div className="p-6 pt-12">
-        <div className={`mb-4 inline-flex rounded-xl border-2 ${borderCls} bg-rpm-base/60 p-3 ${colorCls}`}>
-          <Icon className="h-6 w-6" />
+        <div className={`mb-4 inline-flex rounded-xl border ${borderCls} bg-rpm-base/60 p-3 ${colorCls}`}>
+          <AliceIcon name={iconName} className="h-8 w-8" />
         </div>
         <h3 className="font-display text-xl text-rpm-text">{title}</h3>
         <p className="mt-2 text-sm leading-relaxed text-rpm-subtle">{description}</p>

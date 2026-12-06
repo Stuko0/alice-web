@@ -1,7 +1,8 @@
 ---
 import Layout from "../../components/Layout.astro";
 import { ScrollReveal } from "../../components/ScrollReveal";
-import { HelpCircle, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import AliceIcon from "../../components/icons/AliceIcon.astro";
 import { getT } from "../../i18n.server";
 
 export const getStaticPaths = () => [{ params: { lang: "es" } }, { params: { lang: "en" } }, { params: { lang: "it" } }];
@@ -37,14 +38,14 @@ const faqSchema = JSON.stringify({
 
     <div class="relative mx-auto max-w-4xl px-6 text-center">
       <div class="header-ornate">
-        <span class="suit-spade">♠</span>
+        <span aria-hidden class="suit-spade">♠</span>
         <span class="line" style="background: linear-gradient(90deg, transparent, var(--color-rpm-gold))"></span>
-        <span class="suit-diamond">♦</span>
+        <span aria-hidden class="suit-diamond">♦</span>
         <span class="line" style="background: linear-gradient(90deg, var(--color-rpm-gold), transparent)"></span>
-        <span class="suit-spade">♠</span>
+        <span aria-hidden class="suit-spade">♠</span>
       </div>
       <div class="inline-flex items-center gap-2 rounded-full border border-rpm-gold/30 bg-rpm-gold/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-rpm-text">
-        <HelpCircle class="h-3.5 w-3.5" />
+        <AliceIcon name="book" class="h-3.5 w-3.5" />
         {t.faqPage.badge}
         <span class="opacity-40" aria-hidden>♠</span>
       </div>
@@ -66,7 +67,7 @@ const faqSchema = JSON.stringify({
           const colorCls = ["suit-spade", "suit-heart", "suit-diamond", "suit-club"][i % 4];
           return (
             <details class="card-alice group overflow-hidden border-rpm-highlight-med/40 bg-rpm-base/60 transition-all open:!border-rpm-iris/40 open:bg-rpm-surface/60">
-              <span class={`suit-watermark ${colorCls}`}>{suits[i % 4]}</span>
+              <span aria-hidden class={`suit-watermark ${colorCls}`}>{suits[i % 4]}</span>
               <summary class="flex cursor-pointer list-none items-center justify-between px-6 py-5 text-rpm-text transition group-hover:text-rpm-iris">
                 <span class="font-medium text-sm pr-4">{item.q}</span>
                 <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-rpm-highlight-med text-sm text-rpm-subtle transition group-open:rotate-45 group-open:border-rpm-iris group-open:text-rpm-iris">+</span>

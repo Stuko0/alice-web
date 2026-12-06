@@ -1,4 +1,6 @@
 ---
+import { getLatestRelease } from "../lib/releases";
+
 export interface Props {
   title: string;
   description: string;
@@ -26,6 +28,8 @@ const canonical = `${origin}${pathname}`;
 const rest = pathname.replace(/^\/(es|en|it)(?=\/|$)/, "") || "/";
 const urlFor = (l: string) => `${origin}/${l}${rest}`;
 const locales = (["es", "en", "it"] as const).filter((l) => alternates.includes(l));
+const release = await getLatestRelease();
+const softwareVersionValue = release.version;
 ---
 
 <link rel="canonical" href={canonical} />
@@ -34,7 +38,7 @@ const locales = (["es", "en", "it"] as const).filter((l) => alternates.includes(
     <link rel="alternate" hrefLang={l} href={l === lang ? canonical : urlFor(l)} />
   ))
 }
-{alternates.includes("en") && <link rel="alternate" hrefLang="x-default" href={urlFor("en")} />}
+{alternates.includes("es") && <link rel="alternate" hrefLang="x-default" href={urlFor("es")} />}
 <meta name="keywords" content="AI agent, alice agent, autonomous coding, AI assistant, open source, CLI, terminal, code generation, self-improving, skills, plugins, local AI, AI teammate" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <meta property="og:title" content={title} />
@@ -59,9 +63,9 @@ const locales = (["es", "en", "it"] as const).filter((l) => alternates.includes(
   name: "Alice Agent",
   description,
   url: canonical,
-  applicationCategory: "DeveloperApplication",
+  applicationCategory: "ProductivityApplication",
   operatingSystem: "macOS, Windows, Linux",
-  softwareVersion: "0.1.0",
+  softwareVersion: softwareVersionValue,
   license: "https://opensource.org/licenses/MIT",
   offers: {
     "@type": "Offer",

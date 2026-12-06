@@ -59,6 +59,17 @@ jobs:
       - name: Strip emojis from docs content
         run: python3 scripts/strip-emojis.py alice-agent/website/docs alice-agent/website/i18n
 
+      - name: Stamp docs schema with the latest release version
+        run: |
+          VERSION=$(curl -fsSL https://api.github.com/repos/Stuko0/alice-agent/releases/latest \
+            | python3 -c "import json,sys;print(json.load(sys.stdin)['tag_name'].lstrip('v'))" 2>/dev/null || true)
+          if [ -n "$VERSION" ]; then
+            sed -i -E "s/(\"softwareVersion\": \")[^\"]+/\1${VERSION}/" alice-agent/website/static/structured-data.js
+            echo "Docs softwareVersion -> $VERSION"
+          else
+            echo "Could not resolve latest release; keeping the checked-in version"
+          fi
+
       - name: Build docs (Docusaurus, en + zh-Hans)
         run: npm run build
         working-directory: alice-agent/website

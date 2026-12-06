@@ -2,7 +2,9 @@
 import Layout from "../../components/Layout.astro";
 import { ScrollReveal } from "../../components/ScrollReveal";
 import { FeatureCard } from "../../components/FeatureCard";
-import { Sparkles, ArrowRight } from "lucide-react";
+import type { AliceIconName } from "../../components/icons/alice-icons";
+import { ArrowRight } from "lucide-react";
+import AliceIcon from "../../components/icons/AliceIcon.astro";
 import { getT } from "../../i18n.server";
 
 export const getStaticPaths = () => [{ params: { lang: "es" } }, { params: { lang: "en" } }, { params: { lang: "it" } }];
@@ -10,19 +12,19 @@ export const getStaticPaths = () => [{ params: { lang: "es" } }, { params: { lan
 const lng = (Astro.currentLocale ?? "es") as "es" | "en" | "it";
 const t = getT(lng);
 
-const allFeatures = [
-  { iconName: "Brain", title: t.features.persistentMemory, desc: t.features.persistentMemoryDesc },
-  { iconName: "Eye", title: t.features.webBrowse, desc: t.features.webBrowseDesc },
-  { iconName: "Heart", title: t.features.creative, desc: t.features.creativeDesc },
-  { iconName: "Clock", title: t.features.scheduled, desc: t.features.scheduledDesc },
-  { iconName: "Shield", title: t.features.sandbox, desc: t.features.sandboxDesc },
-  { iconName: "Globe", title: t.features.multiChannel, desc: t.features.multiChannelDesc },
-  { iconName: "Terminal", title: t.features.cli, desc: t.features.cliDesc },
-  { iconName: "Globe", title: t.features.integrations, desc: t.features.integrationsDesc },
-  { iconName: "MessageSquare", title: t.features.contextual, desc: t.features.contextualDesc },
-  { iconName: "Music", title: t.features.audio, desc: t.features.audioDesc },
-  { iconName: "Palette", title: t.features.visual, desc: t.features.visualDesc },
-  { iconName: "Code", title: t.features.code, desc: t.features.codeDesc },
+const allFeatures: { iconName: AliceIconName; title: string; desc: string }[] = [
+  { iconName: "mirror", title: t.features.persistentMemory, desc: t.features.persistentMemoryDesc },
+  { iconName: "door", title: t.features.webBrowse, desc: t.features.webBrowseDesc },
+  { iconName: "rose", title: t.features.creative, desc: t.features.creativeDesc },
+  { iconName: "watch", title: t.features.scheduled, desc: t.features.scheduledDesc },
+  { iconName: "keyhole", title: t.features.sandbox, desc: t.features.sandboxDesc },
+  { iconName: "envelope", title: t.features.multiChannel, desc: t.features.multiChannelDesc },
+  { iconName: "terminal", title: t.features.cli, desc: t.features.cliDesc },
+  { iconName: "link", title: t.features.integrations, desc: t.features.integrationsDesc },
+  { iconName: "book", title: t.features.contextual, desc: t.features.contextualDesc },
+  { iconName: "gramophone", title: t.features.audio, desc: t.features.audioDesc },
+  { iconName: "frame", title: t.features.visual, desc: t.features.visualDesc },
+  { iconName: "key", title: t.features.code, desc: t.features.codeDesc },
 ];
 
 const title = `${t.nav.features} — Alice Agent`;
@@ -38,14 +40,14 @@ const title = `${t.nav.features} — Alice Agent`;
 
     <div class="relative mx-auto max-w-4xl px-6 text-center">
       <div class="header-ornate">
-        <span class="suit-heart">♥</span>
+        <span aria-hidden class="suit-heart">♥</span>
         <span class="line" style="background: linear-gradient(90deg, transparent, var(--color-rpm-love))"></span>
-        <span class="suit-spade">♠</span>
+        <span aria-hidden class="suit-spade">♠</span>
         <span class="line" style="background: linear-gradient(90deg, var(--color-rpm-love), transparent)"></span>
-        <span class="suit-heart">♥</span>
+        <span aria-hidden class="suit-heart">♥</span>
       </div>
       <div class="inline-flex items-center gap-2 rounded-full border border-rpm-love/30 bg-rpm-love/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-rpm-text">
-        <Sparkles class="h-3.5 w-3.5" />
+        <AliceIcon name="rose" class="h-3.5 w-3.5" />
         {t.featurePreview.badge}
         <span class="opacity-40" aria-hidden>♥</span>
       </div>
@@ -86,7 +88,7 @@ const title = `${t.nav.features} — Alice Agent`;
             </a>
           </div>
           <div class="card-alice border-suit-spade bg-suit-spade">
-            <span class="suit-watermark suit-spade">♠</span>
+            <span aria-hidden class="suit-watermark suit-spade">♠</span>
             <div class="p-4 pt-12">
               <img src="/img/kanban/01-board-overview.webp" alt={t.deepDive.kanbanTitle} width="880" height="550" loading="lazy" class="w-full rounded-xl border border-rpm-highlight-med/40" />
             </div>
@@ -98,7 +100,7 @@ const title = `${t.nav.features} — Alice Agent`;
       <ScrollReveal client:visible>
         <div class="grid items-center gap-10 lg:grid-cols-2">
           <div class="order-2 lg:order-1 card-alice border-suit-heart bg-suit-heart">
-            <span class="suit-watermark suit-heart">♥</span>
+            <span aria-hidden class="suit-watermark suit-heart">♥</span>
             <div class="p-4 pt-12">
               <img src="/img/dashboard/admin-sessions.webp" alt={t.deepDive.dashboardTitle} width="960" height="540" loading="lazy" class="w-full rounded-xl border border-rpm-highlight-med/40" />
             </div>
@@ -126,7 +128,7 @@ const title = `${t.nav.features} — Alice Agent`;
             </a>
           </div>
           <div class="card-alice border-suit-diamond bg-suit-diamond">
-            <span class="suit-watermark suit-diamond">♦</span>
+            <span aria-hidden class="suit-watermark suit-diamond">♦</span>
             <div class="p-4 pt-12">
               <img src="/img/docs/cli-layout.svg" alt={t.deepDive.cliTitle} loading="lazy" class="w-full rounded-xl border border-rpm-highlight-med/40 bg-rpm-base/60" />
             </div>

@@ -4,7 +4,7 @@ import { Moon, Sun } from "lucide-react";
 const LABELS: Record<string, { toLight: string; toDark: string }> = {
   es: { toLight: "Cambiar a modo claro", toDark: "Cambiar a modo oscuro" },
   en: { toLight: "Switch to light mode", toDark: "Switch to dark mode" },
-  it: { toLight: "Passa alla modalita chiusa", toDark: "Passa alla modalita scura" },
+  it: { toLight: "Passa alla modalità chiara", toDark: "Passa alla modalità scura" },
 };
 
 export function ThemeToggle({ lng = "es" }: { lng?: string }) {

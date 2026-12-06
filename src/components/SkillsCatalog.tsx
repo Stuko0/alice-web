@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { AliceIcon } from "./icons/AliceIcon";
 import {
   BookOpen,
   Check,
@@ -7,7 +8,6 @@ import {
   Copy,
   Package,
   Search,
-  Sparkles,
   Terminal,
   X,
 } from "lucide-react";
@@ -194,7 +194,7 @@ export function SkillsCatalog({ skills, labels, docsBase }: SkillsCatalogProps) 
                   : "border-rpm-highlight-med/40 bg-rpm-surface/40 text-rpm-subtle hover:border-rpm-iris/40 hover:text-rpm-text"
               }`}
             >
-              {option.key === "optional" ? <Package className="h-3 w-3" /> : option.key === "built-in" ? <Sparkles className="h-3 w-3" /> : null}
+              {option.key === "optional" ? <Package className="h-3 w-3" /> : option.key === "built-in" ? <AliceIcon name="cards" className="h-3 w-3" /> : null}
               {option.label} ({option.count})
             </button>
           ))}
@@ -270,9 +270,9 @@ export function SkillsCatalog({ skills, labels, docsBase }: SkillsCatalogProps) 
                 whileHover={{ y: -4 }}
                 className={`card-alice block w-full cursor-pointer text-left ${borderCls} ${bgCls}`}
               >
-                <span className={`suit-watermark ${colorCls}`}>{suit}</span>
-                <span className={`suit-corner suit-corner-tl ${colorCls}`}>{suit}</span>
-                <span className={`suit-corner suit-corner-br ${colorCls}`}>{suit}</span>
+                <span aria-hidden className={`suit-watermark ${colorCls}`}>{suit}</span>
+                <span aria-hidden className={`suit-corner suit-corner-tl ${colorCls}`}>{suit}</span>
+                <span aria-hidden className={`suit-corner suit-corner-br ${colorCls}`}>{suit}</span>
                 <div className="p-6 pt-12">
                   <div className="mb-3 flex items-center justify-between gap-2">
                     <span className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${borderCls} ${colorCls}`}>
@@ -339,7 +339,7 @@ export function SkillsCatalog({ skills, labels, docsBase }: SkillsCatalogProps) 
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
               className="card-alice relative z-10 max-h-[85vh] w-full max-w-2xl overflow-y-auto border-suit-heart bg-suit-heart"
             >
-              <span className="suit-watermark suit-heart">♥</span>
+              <span aria-hidden className="suit-watermark suit-heart">♥</span>
               <div className="p-6 pt-12 sm:p-8 sm:pt-14">
                 <button
                   type="button"
@@ -355,7 +355,7 @@ export function SkillsCatalog({ skills, labels, docsBase }: SkillsCatalogProps) 
                     {selected.categoryLabel}
                   </span>
                   <span className="inline-flex items-center gap-1 rounded-full bg-rpm-base/60 px-2.5 py-0.5 text-[10px] text-rpm-muted">
-                    {selected.source === "optional" ? <Package className="h-3 w-3" /> : <Sparkles className="h-3 w-3" />}
+                    {selected.source === "optional" ? <Package className="h-3 w-3" /> : <AliceIcon name="cards" className="h-3 w-3" />}
                     {selected.source === "optional" ? labels.optional : labels.bundled}
                   </span>
                 </div>

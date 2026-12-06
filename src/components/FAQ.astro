@@ -1,11 +1,15 @@
 ---
+import { ArrowRight } from "lucide-react";
+
 interface Props {
   title: string;
   subtitle: string;
   items: { q: string; a: string }[];
+  moreHref?: string;
+  moreLabel?: string;
 }
 
-const { title, subtitle, items } = Astro.props;
+const { title, subtitle, items, moreHref, moreLabel } = Astro.props;
 ---
 
 <section class="relative overflow-hidden py-12 bg-rpm-surface/30">
@@ -15,11 +19,11 @@ const { title, subtitle, items } = Astro.props;
   <div class="mx-auto max-w-3xl px-6">
     <div class="mb-6 text-center">
       <div class="header-ornate">
-        <span class="suit-club">♣</span>
+        <span aria-hidden class="suit-club">♣</span>
         <span class="line" style="background: linear-gradient(90deg, transparent, var(--color-rpm-gold))"></span>
-        <span class="suit-diamond">♦</span>
+        <span aria-hidden class="suit-diamond">♦</span>
         <span class="line" style="background: linear-gradient(90deg, var(--color-rpm-gold), transparent)"></span>
-        <span class="suit-club">♣</span>
+        <span aria-hidden class="suit-club">♣</span>
       </div>
       <h2 class="font-display text-3xl text-rpm-text sm:text-4xl text-balance">{title}</h2>
       <p class="mt-3 text-rpm-muted">{subtitle}</p>
@@ -28,7 +32,7 @@ const { title, subtitle, items } = Astro.props;
     <div class="space-y-3">
       {items.map((item, i) => (
         <details class="card-alice group overflow-hidden border-rpm-highlight-med/40 bg-rpm-base/60 transition-all open:!border-rpm-iris/40 open:bg-rpm-surface/60">
-          <span class="suit-watermark suit-spade">♠</span>
+          <span aria-hidden class="suit-watermark suit-spade">♠</span>
           <summary class="flex cursor-pointer list-none items-center justify-between px-6 py-5 text-rpm-text transition group-hover:text-rpm-iris">
             <span class="font-medium text-sm pr-4">{item.q}</span>
             <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-rpm-highlight-med text-sm text-rpm-subtle transition group-open:rotate-45 group-open:border-rpm-iris group-open:text-rpm-iris">+</span>
@@ -37,5 +41,13 @@ const { title, subtitle, items } = Astro.props;
         </details>
       ))}
     </div>
+
+    {moreHref && moreLabel && (
+      <div class="mt-8 text-center">
+        <a href={moreHref} class="inline-flex items-center gap-2 text-sm font-medium text-rpm-iris transition hover:text-rpm-foam">
+          {moreLabel} <ArrowRight class="h-4 w-4" />
+        </a>
+      </div>
+    )}
   </div>
 </section>

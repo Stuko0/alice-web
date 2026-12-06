@@ -2,6 +2,11 @@ import { useState, useEffect, useRef } from "react";
 import { Globe, Check } from "lucide-react";
 
 const labels: Record<string, string> = { es: "Espa\u00f1ol", en: "English", it: "Italiano" };
+const ariaLabels: Record<string, string> = {
+  es: "Cambiar idioma",
+  en: "Change language",
+  it: "Cambia lingua",
+};
 
 export function LanguageSwitcher({ currentLng }: { currentLng: string }) {
   const [open, setOpen] = useState(false);
@@ -23,7 +28,10 @@ export function LanguageSwitcher({ currentLng }: { currentLng: string }) {
   return (
     <div className="relative" ref={ref}>
       <button
-        aria-label="Cambiar idioma"
+        type="button"
+        aria-label={`${ariaLabels[currentLng] ?? ariaLabels.es} — ${currentLng.toUpperCase()}`}
+        aria-haspopup="menu"
+        aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
         className="flex h-10 items-center gap-1.5 rounded-full border border-rpm-highlight-med/40 bg-rpm-surface/60 px-3 text-sm font-medium text-rpm-text transition hover:border-rpm-iris hover:text-rpm-iris"
       >
@@ -31,7 +39,7 @@ export function LanguageSwitcher({ currentLng }: { currentLng: string }) {
         <span className="hidden uppercase sm:inline">{currentLng}</span>
       </button>
       {open && (
-        <div className="absolute right-0 top-12 z-50 min-w-[8rem] overflow-hidden rounded-xl border border-rpm-highlight-med/40 bg-rpm-surface shadow-2xl">
+        <div role="menu" className="absolute right-0 top-12 z-50 min-w-[8rem] overflow-hidden rounded-xl border border-rpm-highlight-med/40 bg-rpm-surface shadow-2xl">
           {["es", "en", "it"].map((code) => (
             <button
               key={code}

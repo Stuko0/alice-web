@@ -9,15 +9,19 @@
     "skills": "Skills",
     "models": "Modelos",
     "automation": "Automatización",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "download": "Descargar",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú"
   },
   "hero": {
     "badge": "Open Source • MIT License",
-    "title": "Tu compañera de IA, en tu máquina",
-    "description": "Alice Agent se ejecuta localmente, recuerda el contexto y gestiona código, tareas y creatividad sin enviar tu flujo de trabajo a la nube.",
+    "title": "Tu asistente personal. En tu máquina. Con memoria.",
+    "description": "Alice vive en tu ordenador, recuerda lo que le cuentas y te ayuda con el correo, la agenda, los documentos y las tareas que nunca acabas. Tus datos se quedan contigo.",
     "terminal": "Terminal",
-    "primaryCta": "Instalar en 30 segundos",
-    "secondaryCta": "Ver qué hace"
+    "primaryCta": "Descargar Alice",
+    "secondaryCta": "Ver una demo",
+    "metaTitle": "Alice Agent — Tu asistente personal con memoria"
   },
   "platforms": {
     "title": "Descargar para tu sistema",
@@ -46,8 +50,8 @@
     }
   },
   "featuresGrid": {
-    "title": "Hecho para makers",
-    "subtitle": "Cada capacidad resuelve un problema real: memoria, canales, automatización y código, sin ataduras a la nube."
+    "title": "Lo que Alice hace por ti",
+    "subtitle": "Memoria, canales, automatización y código, sin ataduras a la nube."
   },
   "features": {
     "persistentMemory": "Memoria persistente",
@@ -75,197 +79,103 @@
     "multiChannel": "Multi-canal",
     "multiChannelDesc": "La misma memoria y las mismas skills en Telegram, Discord, Slack, WhatsApp y más de 20 plataformas."
   },
-  "why": {
-    "title": "Por qué los desarrolladores eligen Alice",
-    "subtitle": "Menos cambios de contexto. Más trabajo enviado.",
-    "without": "Sin Alice",
-    "with": "Con Alice",
-    "rows": [
-      {
-        "without": "Copiar y pegar prompts entre navegador y terminal",
-        "with": "Una CLI para chat, código y automatización"
-      },
-      {
-        "without": "Perder el contexto cada vez que reinicias una sesión",
-        "with": "Memoria persistente entre proyectos y sesiones"
-      },
-      {
-        "without": "Pagar suscripciones por diez herramientas distintas",
-        "with": "Open source, local y extensible con skills"
-      },
-      {
-        "without": "Escribir scripts pegamento que se rompen la semana siguiente",
-        "with": "Agentes fiables con ejecución en sandbox"
-      }
-    ]
-  },
-  "how": {
-    "title": "Empezar en tres pasos",
-    "subtitle": "De la instalación a la primera tarea en menos de un minuto.",
-    "steps": [
-      {
-        "number": "01",
-        "title": "Instalar",
-        "desc": "Ejecuta el instalador de una línea para macOS, Windows o Linux."
-      },
-      {
-        "number": "02",
-        "title": "Configurar",
-        "desc": "Apunta Alice a tu proveedor de modelo y skills opcionales."
-      },
-      {
-        "number": "03",
-        "title": "Delegar",
-        "desc": "Pregunta, programa, automatiza o crea. Alice recuerda y ejecuta."
-      }
-    ]
-  },
   "useCases": {
-    "title": "Qué puedes construir",
-    "subtitle": "Desde pequeñas automatizaciones hasta proyectos creativos complejos.",
+    "title": "Qué puedes delegar hoy",
+    "subtitle": "Desde el correo y la agenda hasta proyectos creativos.",
     "cases": [
       {
-        "icon": "Terminal",
-        "title": "Flujos de desarrollo",
-        "desc": "Refactoriza código, escribe tests, revisa PRs y gestiona infraestructura desde un único chat."
+        "icon": "envelope",
+        "title": "Correo y agenda",
+        "desc": "Resume lo importante, prepara respuestas y organiza tu semana sin abrir diez pestañas."
       },
       {
-        "icon": "Palette",
-        "title": "Activos creativos",
-        "desc": "Genera imágenes, arte ASCII, copy, diagramas y artefactos web pulidos bajo demanda."
+        "icon": "quill",
+        "title": "Documentos e investigación",
+        "desc": "Lee, compara y resume PDFs, contratos o artículos; guarda lo que importa."
       },
       {
-        "icon": "Calendar",
+        "icon": "watch",
         "title": "Automatizaciones",
-        "desc": "Programa cron jobs, recordatorios y pipelines que corren en segundo plano mientras te concentras."
+        "desc": "Recordatorios, informes y tareas programadas que siguen funcionando mientras vives."
       },
       {
-        "icon": "Shield",
-        "title": "Experimentación segura",
-        "desc": "Ejecuta tareas en subagentes aislados para que las malas ideas nunca rompan tu entorno principal."
+        "icon": "key",
+        "title": "Código y proyectos",
+        "desc": "Cuando quieres ir más allá: refactoriza, escribe tests y revisa PRs desde el mismo chat."
       }
     ]
   },
   "faq": {
-    "title": "¿Preguntas? Respondidas.",
+    "title": "Preguntas frecuentes",
     "subtitle": "Todo lo que necesitas saber antes de instalar.",
     "items": [
       {
         "q": "¿Alice es gratis?",
-        "a": "Sí. Alice es open source bajo licencia MIT y es gratis de usar, modificar y autoalojar."
+        "a": "Sí. Alice es open source bajo licencia MIT y es gratis de usar, modificar y autoalojar.",
+        "home": true
       },
       {
         "q": "¿Se ejecuta localmente?",
-        "a": "El núcleo del agente corre en tu máquina. Tú eliges el proveedor de modelo a conectar; tus datos no tienen que salir de tu sistema a menos que configures APIs externas."
+        "a": "El núcleo del agente corre en tu máquina. Tú eliges el proveedor de modelo a conectar; tus datos no tienen que salir de tu sistema a menos que configures APIs externas.",
+        "home": true
       },
       {
         "q": "¿Necesito saber programar?",
-        "a": "Un poco. Alice está pensada para desarrolladores y makers técnicos que quieren un asistente programable."
+        "a": "Un poco. Alice está pensada para desarrolladores y makers técnicos que quieren un asistente programable.",
+        "home": true
       },
       {
         "q": "¿Puedo añadir mis propias skills?",
-        "a": "Por supuesto. Las skills son archivos de código y configuración. Añade integraciones, cron jobs, fuentes de memoria o herramientas personalizadas."
+        "a": "Por supuesto. Las skills son archivos de código y configuración. Añade integraciones, cron jobs, fuentes de memoria o herramientas personalizadas.",
+        "home": true
       },
       {
         "q": "¿Qué modelos soporta?",
-        "a": "Cualquier modelo accesible por API: OpenAI, Anthropic, Ollama local / llama.cpp, OpenRouter y más a través del gateway."
+        "a": "Cualquier modelo accesible por API: OpenAI, Anthropic, Ollama local / llama.cpp, OpenRouter y más a través del gateway.",
+        "home": true
       },
       {
         "q": "¿En qué se diferencia de otros agentes?",
-        "a": "Alice es local-first, con memoria persistente y diseñada para ser extendida por ti, no encerrada tras una suscripción SaaS."
+        "a": "Alice es local-first, con memoria persistente y diseñada para ser extendida por ti, no encerrada tras una suscripción SaaS.",
+        "home": true
       },
       {
         "q": "¿Funciona sin conexión o con modelos locales?",
-        "a": "Sí. Alice funciona con Ollama, llama.cpp, vLLM o cualquier servidor OpenAI-compatible. Sin nube, sin claves API."
+        "a": "Sí. Alice funciona con Ollama, llama.cpp, vLLM o cualquier servidor OpenAI-compatible. Sin nube, sin claves API.",
+        "home": false
       },
       {
         "q": "¿Se envían mis datos a algún lado?",
-        "a": "Solo si usas un proveedor remoto (OpenRouter, OpenAI, Anthropic...). Con modelos locales, nada sale de tu máquina. Sesiones y memoria se guardan en ~/.alice/."
+        "a": "Solo si usas un proveedor remoto (OpenRouter, OpenAI, Anthropic...). Con modelos locales, nada sale de tu máquina. Sesiones y memoria se guardan en ~/.alice/.",
+        "home": true
       },
       {
         "q": "¿Cuánto cuesta Alice?",
-        "a": "Alice es gratuita y open source (MIT). Pagas solo el uso del modelo que elijas — o nada con modelos locales."
+        "a": "Alice es gratuita y open source (MIT). Pagas solo el uso del modelo que elijas — o nada con modelos locales.",
+        "home": false
       },
       {
         "q": "¿Puedo usarla en mi propio proyecto de Python?",
-        "a": "Sí. Alice se puede usar como librería: importa el agente y ejecuta prompts programáticamente desde tu código."
+        "a": "Sí. Alice se puede usar como librería: importa el agente y ejecuta prompts programáticamente desde tu código.",
+        "home": false
       },
       {
         "q": "¿Cuál es la diferencia entre memoria y skills?",
-        "a": "La memoria guarda hechos entre sesiones (quién eres, tus preferencias). Las skills son documentos de procedimiento que el agente crea o instala para repetir flujos de trabajo."
+        "a": "La memoria guarda hechos entre sesiones (quién eres, tus preferencias). Las skills son documentos de procedimiento que el agente crea o instala para repetir flujos de trabajo.",
+        "home": false
       },
       {
         "q": "¿Pueden usarla varias personas o varios perfiles?",
-        "a": "Cada perfil tiene su propia memoria, sesiones y skills. Puedes correr varios agentes aislados en la misma máquina, incluso sobre el mismo repo con git worktrees."
+        "a": "Cada perfil tiene su propia memoria, sesiones y skills. Puedes correr varios agentes aislados en la misma máquina, incluso sobre el mismo repo con git worktrees.",
+        "home": true
       }
-    ]
+    ],
+    "more": "Ver todas las preguntas"
   },
   "cta": {
-    "title": "¿Listo para conocer a tu nueva compañera?",
-    "subtitle": "Instala Alice con un comando y empieza a delegar.",
-    "button": "Conseguir Alice"
-  },
-  "roadmap": {
-    "title": "Hoja de Ruta Estratégica",
-    "subtitle": "De CLI personal a espacio de trabajo multimodal listo para empresa — esto es lo que viene.",
-    "phases": [
-      {
-        "phase": "Fase 1",
-        "objective": "Espacio de Trabajo Local Premium e Interfaces Visuales Avanzadas",
-        "items": [
-          "Renovación UI/UX con motor de temas (Rosé Pine, layouts dinámicos, perfiles Spaces)",
-          "Auto-descubrimiento de LLM local — detecta Ollama, LM Studio con descarga de modelos con un clic",
-          "Widgets interactivos — gráficos, tablas ordenables, diagramas Mermaid con zoom",
-          "Constructor visual de flujos con React Flow — arrastra skills en grafos de nodos",
-          "Marketplace de plugins y skills para descargar flujos de la comunidad"
-        ]
-      },
-      {
-        "phase": "Fase 2",
-        "objective": "Proactividad Basada en Eventos",
-        "items": [
-          "Motor de eventos — Alice escucha en lugar de esperar prompts",
-          "Vigilante del sistema de archivos + servidor webhook local para GitHub, Jira",
-          "Monitor del sistema — alertas del agente por picos de CPU/RAM o cambios de red",
-          "Pulso en bandeja del sistema + centro de notificaciones para acciones iniciadas por el agente",
-          "Niveles de proactividad configurables: Silencioso / Solo Alerta / Autónomo"
-        ]
-      },
-      {
-        "phase": "Fase 3",
-        "objective": "Agente en Equipo — Colaboración B2B y Empresarial",
-        "items": [
-          "Alice Server: backend FastAPI con almacén de sesiones compartido y base de datos vectorial",
-          "SSO empresarial (OIDC/SAML) + motor RBAC con mapeo de herramientas a roles",
-          "Registros de auditoría inmutables para cada ejecución de herramienta en toda la organización",
-          "Vista de canales (como Slack) con sincronización WebSocket en tiempo real",
-          "Protocolo agente-a-agente — Alice local delega a Alice en la nube"
-        ]
-      },
-      {
-        "phase": "Fase 4",
-        "objective": "Observación Multimodal Continua",
-        "items": [
-          "Conciencia de pantalla vía Electron desktopCapturer con detección de cambios",
-          "Lectura de API de accesibilidad del SO — extrae texto sin OCR pesado",
-          "VAD ambiente + transcripción local con whisper.cpp",
-          "Interrupción por voz — habla para detener la generación del agente",
-          "Interruptor de privacidad en hardware + listas de exclusión configurables"
-        ]
-      },
-      {
-        "phase": "Fase 5",
-        "objective": "Expansión del Ecosistema y Experiencia de Desarrollador",
-        "items": [
-          "App móvil companion (React Native) — notificaciones, comandos de voz, exploración de sesiones sobre la marcha",
-          "Plugin SDK formal — andamio CLI (‘alice plugin create’), docs y plantillas para desarrolladores externos",
-          "Integración nativa de Git — auto-commit de cambios del agente, generación de changelog, borradores de resúmenes de PR",
-          "Panel de observabilidad local — uso de tokens, análisis de sesiones, logs del agente en vivo, seguimiento de costos",
-          "RAG multimodal local — arrastra PDFs, imágenes o codebases y consulta sin subir nada",
-          "Modo completo de voz — conversación voz-a-voz con whisper.cpp local + edge-tts"
-        ]
-      }
-    ]
+    "title": "¿Empezamos?",
+    "subtitle": "Descarga Alice y pruébala con una tarea real. Sin cuenta y sin tarjeta.",
+    "button": "Descargar Alice"
   },
   "docs": {
     "badge": "Documentación",
@@ -394,7 +304,16 @@
     "madeWith": "Hecho con",
     "by": "por",
     "product": "Producto",
-    "resources": "Recursos"
+    "resources": "Recursos",
+    "tagline": "Alice Agent es tu asistente personal: memoria, tareas y un poco de magia cotidiana. Inspirada en el mundo de Alice y en los corazones que guardan secretos.",
+    "resourcesLinks": {
+      "gettingStarted": "Primeros pasos",
+      "skillsCatalog": "Catálogo de skills",
+      "cliReference": "Referencia de la CLI",
+      "faqTroubleshooting": "FAQ y solución de problemas",
+      "blog": "Blog"
+    },
+    "communityNote": "Open source bajo MIT. Contribuciones bienvenidas."
   },
   "blog": {
     "subtitle": "Perspectivas sobre agentes IA, arquitectura local-first y construir con Alice."
@@ -501,23 +420,77 @@
   "stats": {
     "stars": "Estrellas en GitHub",
     "skills": "Skills incluidas",
-    "channels": "Canales"
+    "channels": "Canales",
+    "license": "Licencia"
   },
   "showcase": {
     "badge": "Producto real",
     "title": "Míralo en acción",
-    "subtitle": "Capturas del agente que vas a instalar: chat en terminal, dashboard web y tablero Kanban.",
+    "subtitle": "Chat, sesiones y tablero Kanban. Capturas reales del producto que vas a instalar.",
     "tabs": {
-      "tui": "TUI / Chat",
+      "tui": "Chat",
       "dashboard": "Dashboard",
-      "kanban": "Kanban"
+      "kanban": "Kanban",
+      "demo": "Demo"
     },
     "captions": {
-      "tui": "Terminal con banner, skills cargadas, herramientas y estado de sesión.",
+      "tui": "Un chat real con Alice: pídele una tarea y sigue la actividad de las herramientas.",
       "dashboard": "Sesiones, canales, skills, MCP y webhooks desde el navegador.",
-      "kanban": "Trabajo multi-agente coordinado en un tablero SQLite."
+      "kanban": "Trabajo multi-agente coordinado en un tablero SQLite.",
+      "demo": "Nueve segundos por el chat, las sesiones y el tablero Kanban."
     },
     "viewFeatures": "Ver todas las capacidades",
     "fallback": "Vista previa disponible próximamente."
+  },
+  "download": {
+    "title": "Descarga Alice",
+    "subtitle": "Elige cómo empezar. Sin cuenta, sin suscripción.",
+    "macosSoon": "Muy pronto",
+    "installViaCommands": "Instalar por comandos",
+    "installer": "Instalador",
+    "download": "Descargar",
+    "portable": "Versión portable",
+    "portableHint": "Shell + resources.zip para usuarios avanzados",
+    "verify": "Verificar la descarga (SHA-256)",
+    "orFullInstall": "o instalación completa",
+    "bundledRuntime": "La app de escritorio incluye su propio entorno: no hace falta instalar nada más.",
+    "allReleases": "Todas las versiones"
+  },
+  "start": {
+    "title": "Empieza en tres pasos",
+    "subtitle": "De la descarga a la primera tarea en menos de un minuto.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Descarga",
+        "desc": "Instala la app de escritorio o usa el comando de terminal. Sin cuenta."
+      },
+      {
+        "number": "02",
+        "title": "Conecta",
+        "desc": "Elige tu proveedor de modelo y las skills que quieras."
+      },
+      {
+        "number": "03",
+        "title": "Delega",
+        "desc": "Pídele una tarea real: correo, agenda, documentos o código."
+      }
+    ],
+    "without": "Sin Alice",
+    "with": "Con Alice",
+    "rows": [
+      {
+        "without": "Cambiar de app para cada tarea",
+        "with": "Correo, agenda, documentos y código en un solo sitio"
+      },
+      {
+        "without": "Repetir tu contexto en cada conversación",
+        "with": "Memoria persistente: recuerda lo que le contaste"
+      },
+      {
+        "without": "Tareas que se quedan a medias",
+        "with": "Tareas programadas que siguen solas"
+      }
+    ]
   }
 }

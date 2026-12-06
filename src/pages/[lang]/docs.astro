@@ -1,18 +1,8 @@
 ---
 import Layout from "../../components/Layout.astro";
 import { ScrollReveal } from "../../components/ScrollReveal";
-import {
-  BookOpen,
-  Search,
-  Rocket,
-  Send,
-  Clock,
-  Sparkles,
-  ArrowRight,
-  Compass,
-  Terminal,
-  Wrench,
-} from "lucide-react";
+import { Search, ArrowRight } from "lucide-react";
+import AliceIcon from "../../components/icons/AliceIcon.astro";
 import { getT } from "../../i18n.server";
 
 export const getStaticPaths = () => [{ params: { lang: "es" } }, { params: { lang: "en" } }, { params: { lang: "it" } }];
@@ -25,19 +15,19 @@ const DOCS_BASE = "https://alice-agent.stuko.dev";
 const DOCS_SEARCH = `${DOCS_BASE}/docs/search/`;
 
 const learningPaths = [
-  { key: "first5", href: "/docs/getting-started/quickstart", icon: Rocket, color: "text-rpm-iris", border: "border-suit-spade", bg: "bg-suit-spade" },
-  { key: "telegram", href: "/docs/user-guide/messaging/", icon: Send, color: "text-rpm-foam", border: "border-suit-heart", bg: "bg-suit-heart" },
-  { key: "cron", href: "/docs/guides/automate-with-cron", icon: Clock, color: "text-rpm-gold", border: "border-suit-diamond", bg: "bg-suit-diamond" },
-  { key: "skill", href: "/docs/developer-guide/creating-skills", icon: Sparkles, color: "text-rpm-love", border: "border-suit-club", bg: "bg-suit-club" },
+  { key: "first5", href: "/docs/getting-started/quickstart", icon: "key", color: "text-rpm-iris", border: "border-suit-spade", bg: "bg-suit-spade" },
+  { key: "telegram", href: "/docs/user-guide/messaging/", icon: "envelope", color: "text-rpm-foam", border: "border-suit-heart", bg: "bg-suit-heart" },
+  { key: "cron", href: "/docs/guides/automate-with-cron", icon: "watch", color: "text-rpm-gold", border: "border-suit-diamond", bg: "bg-suit-diamond" },
+  { key: "skill", href: "/docs/developer-guide/creating-skills", icon: "cards", color: "text-rpm-love", border: "border-suit-club", bg: "bg-suit-club" },
 ] as const;
 
 const popularPages = [
-  { key: "quickstart", href: "/docs/getting-started/quickstart", icon: Rocket },
-  { key: "configuration", href: "/docs/user-guide/configuration", icon: Wrench },
-  { key: "telegram", href: "/docs/user-guide/messaging/telegram", icon: Send },
-  { key: "cron", href: "/docs/user-guide/features/cron", icon: Clock },
-  { key: "skills", href: "/docs/user-guide/features/skills", icon: Sparkles },
-  { key: "cli", href: "/docs/reference/cli-commands", icon: Terminal },
+  { key: "quickstart", href: "/docs/getting-started/quickstart", icon: "key" },
+  { key: "configuration", href: "/docs/user-guide/configuration", icon: "keyhole" },
+  { key: "telegram", href: "/docs/user-guide/messaging/telegram", icon: "envelope" },
+  { key: "cron", href: "/docs/user-guide/features/cron", icon: "watch" },
+  { key: "skills", href: "/docs/user-guide/features/skills", icon: "cards" },
+  { key: "cli", href: "/docs/reference/cli-commands", icon: "terminal" },
 ] as const;
 
 const docSections = [
@@ -139,14 +129,14 @@ const docSections = [
 
     <div class="relative mx-auto max-w-4xl px-6 text-center">
       <div class="header-ornate">
-        <span class="suit-diamond">♦</span>
+        <span aria-hidden class="suit-diamond">♦</span>
         <span class="line" style="background: linear-gradient(90deg, transparent, var(--color-rpm-foam))"></span>
-        <span class="suit-club">♣</span>
+        <span aria-hidden class="suit-club">♣</span>
         <span class="line" style="background: linear-gradient(90deg, var(--color-rpm-foam), transparent)"></span>
-        <span class="suit-diamond">♦</span>
+        <span aria-hidden class="suit-diamond">♦</span>
       </div>
       <div class="inline-flex items-center gap-2 rounded-full border border-rpm-foam/30 bg-rpm-foam/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-rpm-text">
-        <BookOpen class="h-3.5 w-3.5" />
+        <AliceIcon name="book" class="h-3.5 w-3.5" />
         {t.docs.badge}
         <span class="opacity-40" aria-hidden>♦</span>
       </div>
@@ -187,21 +177,21 @@ const docSections = [
 
       <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
         {learningPaths.map((path, i) => {
-          const Icon = path.icon;
+
           const copy = t.docs.paths[path.key];
           const suit = ["♠", "♥", "♦", "♣"][i % 4];
           const suitColor = ["suit-spade", "suit-heart", "suit-diamond", "suit-club"][i % 4];
           return (
             <ScrollReveal client:visible delay={(i % 4) * 0.08}>
               <a href={DOCS_BASE + path.href} target="_blank" rel="noopener noreferrer" class={`card-alice group block h-full min-w-0 ${path.border} ${path.bg}`}>
-                <span class={`suit-watermark ${suitColor}`}>{suit}</span>
+                <span aria-hidden class={`suit-watermark ${suitColor}`}>{suit}</span>
                 <div class="flex h-full min-w-0 flex-col p-6 pt-12">
                   <div class={`mb-4 inline-flex w-fit self-start rounded-xl border-2 ${path.border} bg-rpm-base/60 p-3 ${path.color}`}>
-                    <Icon class="h-5 w-5" />
+                    <AliceIcon name={path.icon} class="h-5 w-5" />
                   </div>
                   <h3 class="font-display text-lg text-rpm-text">{copy.title}</h3>
                   <p class="mt-2 flex-1 text-sm leading-relaxed text-rpm-subtle">{copy.desc}</p>
-                  <pre class="mt-4 max-w-full overflow-hidden whitespace-pre-wrap break-all rounded-lg border border-rpm-highlight-med/40 bg-rpm-base/80 px-3 py-2 font-mono text-[11px] leading-relaxed text-rpm-subtle"><code>{copy.command}</code></pre>
+                  <pre class="mt-4 max-w-full overflow-x-auto whitespace-pre-wrap break-words rounded-lg border border-rpm-highlight-med/40 bg-rpm-base/80 px-3 py-2 font-mono text-[11px] leading-relaxed text-rpm-subtle"><code>{copy.command}</code></pre>
                   <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-rpm-iris transition group-hover:text-rpm-foam">
                     {t.docs.viewAll} <ArrowRight class="h-3 w-3" />
                   </span>
@@ -229,7 +219,7 @@ const docSections = [
 
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {popularPages.map((page) => {
-          const Icon = page.icon;
+
           const copy = t.docs.popularPages[page.key];
           return (
             <a
@@ -239,7 +229,7 @@ const docSections = [
               class="group flex items-start gap-3 rounded-xl border border-rpm-highlight-med/40 bg-rpm-surface/50 p-4 transition hover:border-rpm-iris/50 hover:bg-rpm-surface"
             >
               <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-rpm-highlight-med/40 bg-rpm-base/70 text-rpm-iris">
-                <Icon class="h-4 w-4" />
+                <AliceIcon name={page.icon} class="h-4 w-4" />
               </span>
               <span class="min-w-0">
                 <span class="block text-sm font-medium text-rpm-text transition group-hover:text-rpm-iris">{copy.title}</span>
@@ -261,11 +251,11 @@ const docSections = [
     <div class="mx-auto max-w-7xl px-6">
       <div class="mb-12 text-center">
         <div class="header-ornate">
-          <span class="suit-club">♣</span>
+          <span aria-hidden class="suit-club">♣</span>
           <span class="line" style="background: linear-gradient(90deg, transparent, var(--color-rpm-foam))"></span>
-          <span class="suit-spade">♠</span>
+          <span aria-hidden class="suit-spade">♠</span>
           <span class="line" style="background: linear-gradient(90deg, var(--color-rpm-foam), transparent)"></span>
-          <span class="suit-club">♣</span>
+          <span aria-hidden class="suit-club">♣</span>
         </div>
         <h2 class="font-display text-3xl text-rpm-text sm:text-4xl text-balance">{t.docs.categoriesTitle}</h2>
         <p class="mt-3 text-rpm-muted">{t.docs.categoriesSubtitle}</p>
@@ -277,9 +267,9 @@ const docSections = [
           return (
             <ScrollReveal client:visible delay={(si % 3) * 0.1}>
               <div class={`card-alice h-full ${sec.border} ${sec.bg}`}>
-                <span class={`suit-watermark ${sec.color}`}>{sec.suit}</span>
-                <span class={`suit-corner suit-corner-tl ${sec.color}`}>{sec.suit}</span>
-                <span class={`suit-corner suit-corner-br ${sec.color}`}>{sec.suit}</span>
+                <span aria-hidden class={`suit-watermark ${sec.color}`}>{sec.suit}</span>
+                <span aria-hidden class={`suit-corner suit-corner-tl ${sec.color}`}>{sec.suit}</span>
+                <span aria-hidden class={`suit-corner suit-corner-br ${sec.color}`}>{sec.suit}</span>
                 <div class="flex h-full min-w-0 flex-col p-6 pt-12">
                   <div class="mb-2 flex items-center justify-between gap-3">
                     <h3 class="font-display text-xl text-rpm-text">{copy.title}</h3>
@@ -311,11 +301,11 @@ const docSections = [
     <div class="absolute inset-0 -z-10 opacity-40 bg-[radial-gradient(ellipse_at_center,_var(--color-rpm-iris)_0%,_transparent_60%)]" aria-hidden></div>
     <div class="mx-auto max-w-3xl px-6 text-center">
       <div class="header-ornate">
-        <span class="suit-heart">♥</span>
+        <span aria-hidden class="suit-heart">♥</span>
         <span class="line" style="background: linear-gradient(90deg, transparent, var(--color-rpm-love))"></span>
-        <span class="suit-diamond">♦</span>
+        <span aria-hidden class="suit-diamond">♦</span>
         <span class="line" style="background: linear-gradient(90deg, var(--color-rpm-love), transparent)"></span>
-        <span class="suit-heart">♥</span>
+        <span aria-hidden class="suit-heart">♥</span>
       </div>
       <h2 class="font-display text-3xl text-rpm-text sm:text-4xl text-balance">{t.docs.ctaTitle}</h2>
       <p class="mt-4 text-lg text-rpm-subtle">{t.docs.ctaSubtitle}</p>
@@ -325,7 +315,7 @@ const docSections = [
         rel="noopener noreferrer"
         class="mt-8 inline-flex items-center gap-2 rounded-full bg-rpm-rose px-8 py-3.5 text-base font-medium text-rpm-base transition hover:bg-rpm-foam"
       >
-        <Compass class="h-4 w-4" />
+        <AliceIcon name="door" class="h-4 w-4" />
         {t.docs.ctaButton}
         <ArrowRight class="h-4 w-4" />
       </a>
