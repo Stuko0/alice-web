@@ -1,0 +1,176 @@
+---
+import { Star, Tag, Scale, GitBranch, MessageCircle, ArrowUpRight, ShieldCheck } from "lucide-react";
+
+export interface Props {
+  stars: string;
+  version: string;
+  releaseUrl: string;
+  repoUrl: string;
+  discordUrl: string;
+  labels: {
+    badge: string;
+    title: string;
+    subtitle: string;
+    starsLabel: string;
+    releaseLabel: string;
+    licenseLabel: string;
+    licenseValue: string;
+    repoLabel: string;
+    repoValue: string;
+    discordLabel: string;
+    discordValue: string;
+    repoCta: string;
+    releaseCta: string;
+    discordCta: string;
+    note: string;
+    maintainer: string;
+  };
+}
+
+const {
+  stars,
+  version,
+  releaseUrl,
+  repoUrl,
+  discordUrl,
+  labels,
+} = Astro.props;
+
+const facts = [
+  { icon: Star, label: labels.starsLabel, value: stars, color: "text-rpm-gold", border: "border-suit-diamond" },
+  { icon: Tag, label: labels.releaseLabel, value: `v${version}`, color: "text-rpm-iris", border: "border-suit-spade" },
+  { icon: Scale, label: labels.licenseLabel, value: labels.licenseValue, color: "text-rpm-foam", border: "border-suit-club" },
+];
+---
+
+<section id="open-source" class="relative overflow-hidden bg-rpm-base py-24">
+  <div class="fabric-pattern"></div>
+  <div class="glow-orb glow-orb-1" style="background: var(--color-rpm-pine)"></div>
+  <div class="section-vignette"></div>
+
+  <div class="mx-auto max-w-7xl px-6">
+    <div class="mb-12 text-center">
+      <div class="header-ornate">
+        <span class="suit-club">♣</span>
+        <span class="line" style="background: linear-gradient(90deg, transparent, var(--color-rpm-pine))"></span>
+        <span class="suit-spade">♠</span>
+        <span class="line" style="background: linear-gradient(90deg, var(--color-rpm-pine), transparent)"></span>
+        <span class="suit-club">♣</span>
+      </div>
+      <span class="inline-flex items-center gap-2 rounded-full border border-rpm-pine/30 bg-rpm-pine/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-rpm-text">
+        <ShieldCheck class="h-3.5 w-3.5" />
+        {labels.badge}
+      </span>
+      <h2 class="mt-5 font-display text-3xl text-rpm-text sm:text-4xl text-balance">{labels.title}</h2>
+      <p class="mx-auto mt-3 max-w-2xl text-rpm-muted">{labels.subtitle}</p>
+    </div>
+
+    <div class="grid gap-6 lg:grid-cols-[1.1fr_1fr]">
+      <!-- Verifiable facts -->
+      <div class="grid gap-4 sm:grid-cols-3">
+        {facts.map((fact) => (
+          <div class={`card-alice ${fact.border} p-6 text-center`}>
+            <div class={`mb-4 inline-flex rounded-xl border-2 ${fact.border} bg-rpm-base/60 p-3 ${fact.color}`}>
+              <fact.icon className="h-5 w-5" />
+            </div>
+            <div class="font-display text-2xl text-rpm-text">{fact.value}</div>
+            <div class="mt-1 text-[10px] font-semibold uppercase tracking-widest text-rpm-muted">{fact.label}</div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Repository + community -->
+      <div class="card-alice border-suit-heart bg-suit-heart">
+        <span class="suit-watermark suit-heart">♥</span>
+        <span class="suit-corner suit-corner-tl suit-heart">♥</span>
+        <span class="suit-corner suit-corner-br suit-heart">♥</span>
+        <div class="flex h-full flex-col p-8 pt-12">
+          <div class="space-y-4">
+            <a
+              href={repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex items-center justify-between gap-4 rounded-xl border border-rpm-highlight-med/40 bg-rpm-base/50 px-4 py-3 transition hover:border-rpm-iris/50"
+            >
+              <span class="flex min-w-0 items-center gap-3">
+                <GitBranch class="h-5 w-5 shrink-0 text-rpm-iris" />
+                <span class="min-w-0">
+                  <span class="block text-[10px] font-semibold uppercase tracking-widest text-rpm-muted">{labels.repoLabel}</span>
+                  <span class="block truncate font-mono text-sm text-rpm-text">{labels.repoValue}</span>
+                </span>
+              </span>
+              <ArrowUpRight class="h-4 w-4 shrink-0 text-rpm-muted transition group-hover:text-rpm-iris" />
+            </a>
+
+            <a
+              href={releaseUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex items-center justify-between gap-4 rounded-xl border border-rpm-highlight-med/40 bg-rpm-base/50 px-4 py-3 transition hover:border-rpm-iris/50"
+            >
+              <span class="flex min-w-0 items-center gap-3">
+                <Tag class="h-5 w-5 shrink-0 text-rpm-gold" />
+                <span class="min-w-0">
+                  <span class="block text-[10px] font-semibold uppercase tracking-widest text-rpm-muted">{labels.releaseLabel}</span>
+                  <span class="block truncate font-mono text-sm text-rpm-text">v{version}</span>
+                </span>
+              </span>
+              <ArrowUpRight class="h-4 w-4 shrink-0 text-rpm-muted transition group-hover:text-rpm-gold" />
+            </a>
+
+            <a
+              href={discordUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex items-center justify-between gap-4 rounded-xl border border-rpm-highlight-med/40 bg-rpm-base/50 px-4 py-3 transition hover:border-rpm-foam/50"
+            >
+              <span class="flex min-w-0 items-center gap-3">
+                <MessageCircle class="h-5 w-5 shrink-0 text-rpm-foam" />
+                <span class="min-w-0">
+                  <span class="block text-[10px] font-semibold uppercase tracking-widest text-rpm-muted">{labels.discordLabel}</span>
+                  <span class="block truncate text-sm text-rpm-text">{labels.discordValue}</span>
+                </span>
+              </span>
+              <ArrowUpRight class="h-4 w-4 shrink-0 text-rpm-muted transition group-hover:text-rpm-foam" />
+            </a>
+          </div>
+
+          <div class="mt-auto flex flex-wrap gap-3 pt-6">
+            <a
+              href={repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full bg-rpm-rose px-5 py-2.5 text-sm font-medium text-rpm-base transition hover:bg-rpm-foam"
+            >
+              <GitBranch class="h-4 w-4" />
+              {labels.repoCta}
+            </a>
+            <a
+              href={releaseUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full border border-rpm-highlight-med/50 bg-rpm-surface/60 px-5 py-2.5 text-sm font-medium text-rpm-text transition hover:border-rpm-gold hover:text-rpm-gold"
+            >
+              <Tag class="h-4 w-4" />
+              {labels.releaseCta}
+            </a>
+            <a
+              href={discordUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-full border border-rpm-highlight-med/50 bg-rpm-surface/60 px-5 py-2.5 text-sm font-medium text-rpm-text transition hover:border-rpm-foam hover:text-rpm-foam"
+            >
+              <MessageCircle class="h-4 w-4" />
+              {labels.discordCta}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-6 flex flex-col items-center justify-between gap-2 text-center text-xs text-rpm-muted sm:flex-row sm:text-left">
+      <p>{labels.maintainer}</p>
+      <p>{labels.note}</p>
+    </div>
+  </div>
+</section>

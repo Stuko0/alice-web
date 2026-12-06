@@ -12,9 +12,12 @@ const lng = (Astro.currentLocale ?? "es") as "es" | "en" | "it";
 const t = getT(lng);
 
 const { meta, skills } = skillsData as {
-  meta: { bundledSkills: number; totalSkills: number; docsBase: string };
+  meta: { bundledSkills: number; optionalSkills?: number; totalSkills: number; docsBase: string };
   skills: import("../../components/SkillsCatalog").Skill[];
 };
+
+const builtInCount = skills.filter((s) => s.source === "built-in").length;
+const optionalCount = skills.filter((s) => s.source === "optional").length;
 
 const title = `${t.skillsPage.title} — Alice Agent`;
 ---
@@ -66,6 +69,25 @@ const title = `${t.skillsPage.title} — Alice Agent`;
           moreTitle: t.skillsPage.moreTitle,
           moreDesc: t.skillsPage.moreDesc,
           docsCta: t.skillsPage.docsCta,
+          tierAll: t.skillsPage.tierAll,
+          tierBundled: t.skillsPage.tierBundled,
+          tierOptional: t.skillsPage.tierOptional,
+          platform: t.skillsPage.platform,
+          allPlatforms: t.skillsPage.allPlatforms,
+          category: t.skillsPage.category,
+          loadMore: t.skillsPage.loadMore,
+          installLabel: t.skillsPage.installLabel,
+          viewDocs: t.skillsPage.viewDocs,
+          close: t.skillsPage.close,
+          tagsLabel: t.skillsPage.tagsLabel,
+          platformsLabel: t.skillsPage.platformsLabel,
+          descriptionLabel: t.skillsPage.descriptionLabel,
+          empty: t.skillsPage.empty,
+          sourceLabel: t.skillsPage.sourceLabel,
+          bundled: t.skillsPage.bundled,
+          optional: t.skillsPage.optional,
+          copy: t.skillsPage.copy,
+          copied: t.skillsPage.copied,
         }}
         docsBase={meta.docsBase}
       />
@@ -83,7 +105,7 @@ const title = `${t.skillsPage.title} — Alice Agent`;
               <a href="https://alice-agent.stuko.dev/docs/reference/optional-skills-catalog" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-rpm-rose px-5 py-2.5 font-medium text-rpm-base transition hover:bg-rpm-foam">
                 {t.skillsPage.docsCta} <ArrowRight class="h-4 w-4" />
               </a>
-              <span class="text-xs text-rpm-muted">{meta.bundledSkills} bundled · {meta.totalSkills} total</span>
+              <span class="text-xs text-rpm-muted">{builtInCount} bundled · {optionalCount} optional · {meta.totalSkills} total</span>
             </div>
           </div>
         </div>

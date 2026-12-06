@@ -1,15 +1,27 @@
 ---
 export interface Props {
   stars: string;
-  version: string;
-  langs: string;
+  skills: string;
+  channels: string;
+  labels: {
+    stars: string;
+    skills: string;
+    channels: string;
+  };
 }
-const { stars, version, langs } = Astro.props;
+
+const { stars, skills, channels, labels } = Astro.props;
+
 const statItems = [
-  { value: stars, label: "GitHub Stars", suit: "♠" },
-  { value: version, label: "Latest Version", suit: "♦" },
-  { value: langs, label: "Languages", suit: "♣" },
+  { value: stars, label: labels.stars, suit: "♥", color: "text-rpm-love", suitClass: "suit-heart" },
+  { value: skills, label: labels.skills, suit: "♠", color: "text-rpm-iris", suitClass: "suit-spade" },
+  { value: channels, label: labels.channels, suit: "♣", color: "text-rpm-gold", suitClass: "suit-club" },
 ];
+
+const numericValue = (value: string) => {
+  const match = value.match(/^(\d+)(.*)$/);
+  return match ? { target: match[1], suffix: match[2] } : null;
+};
 ---
 
 <section class="relative overflow-hidden py-24 bg-rpm-base">
@@ -18,16 +30,23 @@ const statItems = [
 
   <div class="mx-auto max-w-5xl px-6">
     <div class="grid gap-4 sm:grid-cols-3">
-      {statItems.map((stat, i) => (
-        <div class="card-alice text-center px-8 py-8">
-          <span class="suit-watermark" class:list={[`suit-${['heart','spade','diamond','club'][i]}`, i === 0 ? "text-rpm-love" : i === 1 ? "text-rpm-iris" : "text-rpm-gold"]}>{stat.suit}</span>
-          <span class="suit-corner suit-corner-tl" class:list={[i === 0 ? "suit-heart text-rpm-love" : i === 1 ? "suit-spade text-rpm-iris" : "suit-club text-rpm-gold"]}>{stat.suit}</span>
-          <span class="suit-corner suit-corner-br" class:list={[i === 0 ? "suit-heart text-rpm-love" : i === 1 ? "suit-spade text-rpm-iris" : "suit-club text-rpm-gold"]}>{stat.suit}</span>
+      {statItems.map((stat) => {
+        const numeric = numericValue(stat.value);
+        return (
+          <div class="card-alice text-center px-8 py-8">
+            <span class:list={[`suit-watermark ${stat.suitClass}`, stat.color]}>{stat.suit}</span>
+            <span class:list={[`suit-corner suit-corner-tl ${stat.suitClass}`, stat.color]}>{stat.suit}</span>
+            <span class:list={[`suit-corner suit-corner-br ${stat.suitClass}`, stat.color]}>{stat.suit}</span>
 
-          <span class="stat-number" data-target={i === 1 ? undefined : stat.value} data-version={i === 1 ? stat.value : undefined}>{stat.value}</span>
-          <span class="stat-label">{stat.label}</span>
-        </div>
-      ))}
+            <span
+              class={`stat-number ${stat.color}`}
+              data-target={numeric?.target}
+              data-suffix={numeric?.suffix || undefined}
+            >{stat.value}</span>
+            <span class="stat-label">{stat.label}</span>
+          </div>
+        );
+      })}
     </div>
   </div>
 </section>
@@ -36,12 +55,13 @@ const statItems = [
   (function() {
     document.querySelectorAll('.stat-number[data-target]').forEach((el) => {
       const target = parseInt(el.getAttribute('data-target') || '0', 10);
+      const suffix = el.getAttribute('data-suffix') || '';
       const duration = 1500;
       const start = performance.now();
       const animate = (now) => {
         const progress = Math.min((now - start) / duration, 1);
         const eased = 1 - Math.pow(1 - progress, 4);
-        el.textContent = Math.floor(eased * target).toString();
+        el.textContent = Math.floor(eased * target).toString() + suffix;
         if (progress < 1) requestAnimationFrame(animate);
       };
       requestAnimationFrame(animate);

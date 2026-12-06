@@ -17,8 +17,7 @@ const { updated_at, providers } = catalog as {
 
 const providerSections = [
   { key: "openrouter", name: "OpenRouter", suit: "♠", color: "suit-spade", border: "border-suit-spade", bg: "bg-suit-spade" },
-  { key: "nous", name: "Nous Portal", suit: "♦", color: "suit-diamond", border: "border-suit-diamond", bg: "bg-suit-diamond" },
-];
+].filter((provider) => Boolean(providers[provider.key]));
 
 const updated = new Date(updated_at).toLocaleDateString(lng === "es" ? "es-ES" : lng === "it" ? "it-IT" : "en-US", { year: "numeric", month: "long", day: "numeric" });
 

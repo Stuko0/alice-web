@@ -47,7 +47,7 @@
   },
   "featuresGrid": {
     "title": "Built for makers",
-    "subtitle": "Each capability is an Astro island: interactive only where it matters."
+    "subtitle": "Every capability solves a real problem: memory, channels, automation, and code — no cloud lock-in."
   },
   "features": {
     "persistentMemory": "Persistent memory",
@@ -60,8 +60,6 @@
     "scheduledDesc": "Create cron jobs, reminders, and pipelines that keep running while you rest.",
     "sandbox": "Secure sandboxing",
     "sandboxDesc": "Each subagent works in an isolated context to avoid conflicts and risks.",
-    "astroIslands": "Astro Islands",
-    "astroIslandsDesc": "Selective hydration: animations and interactivity live only where they are needed.",
     "cli": "Native CLI",
     "cliDesc": "Control the entire agent from the terminal with a consistent and fast command set.",
     "integrations": "Integrations",
@@ -73,7 +71,9 @@
     "visual": "Visual design",
     "visualDesc": "Generate images, diagrams, ASCII art and polished web artifacts on demand.",
     "code": "Quality code",
-    "codeDesc": "Write, review, refactor and test code across multiple languages and frameworks."
+    "codeDesc": "Write, review, refactor and test code across multiple languages and frameworks.",
+    "multiChannel": "Multi-channel",
+    "multiChannelDesc": "The same memory and skills across Telegram, Discord, Slack, WhatsApp, and 20+ platforms."
   },
   "why": {
     "title": "Why developers choose Alice",
@@ -145,73 +145,6 @@
         "desc": "Run tasks in isolated subagents so bad ideas never break your main environment."
       }
     ]
-  },
-  "testimonials": {
-    "title": "What early users say",
-    "subtitle": "Makers using Alice to ship faster.",
-    "items": [
-      {
-        "quote": "I stopped bouncing between the AI chat, the terminal, and Notion. Alice keeps context across sessions, so I don't have to re-explain everything. The first week I handed off the repetitive deploy chores; I haven't touched them since.",
-        "author": "Alex M.",
-        "role": "Indie hacker"
-      },
-      {
-        "quote": "I have an 8am cron that checks staging, summarizes open PRs, and drops it in Telegram before my coffee. Saves me half an hour of clicking every morning — exactly the half hour I never had.",
-        "author": "Marta G.",
-        "role": "Backend dev, fintech"
-      },
-      {
-        "quote": "80% of my job is writing queries and checking the result isn't lying. I describe the table I need and two iterations later the query works. I still review the SQL, but I don't start from scratch anymore.",
-        "author": "Dani R.",
-        "role": "Data engineer"
-      },
-      {
-        "quote": "I hand it my newsletter draft and it comes back in my voice, not AI voice. No 'moreover' every three lines, no obsession with lists of three. You can tell when something was written in a hurry — this wasn't.",
-        "author": "Julián P.",
-        "role": "Solopreneur"
-      },
-      {
-        "quote": "I asked it to go through the old server's runbooks and rewrite them with what it found. Three hours later I had updated docs and no time left to read them. Memory keeps the decisions, not just the commands.",
-        "author": "Sofía L.",
-        "role": "Sysadmin"
-      },
-      {
-        "quote": "I hate doing code review on a Friday at 6pm. Now the agent pre-reviews diffs and leaves the serious comments on the board; I come in to decide, not to read everything. I still sign off on what I merge, but better informed.",
-        "author": "Nico V.",
-        "role": "Frontend dev"
-      },
-      {
-        "quote": "Every Monday the team gets a summary of what got merged, what got stuck, and what's rotting in WIP limbo. I just check it doesn't say anything silly. So far it says fewer silly things than my own manual summary.",
-        "author": "Carolina F.",
-        "role": "Tech lead"
-      },
-      {
-        "quote": "There was a regression suite nobody had touched since 2024. I asked Alice to bring it up, fix what was broken, and document why it broke. It ran in CI the next day. Nobody else touched anything.",
-        "author": "Ignacio T.",
-        "role": "QA automation"
-      },
-      {
-        "quote": "Tickets arrive with technical context glued in from the latest conversation with the team. Not perfect, but a good deal better than 'make the button better' with nothing else.",
-        "author": "Paula S.",
-        "role": "Product manager"
-      },
-      {
-        "quote": "The agent listens to the incident channel, builds the timeline, and posts it when we close. I used to write that timeline myself, at night, tired. Now I just review before publishing.",
-        "author": "Tomás B.",
-        "role": "DevOps"
-      },
-      {
-        "quote": "I ask it to research and come back with links I can verify. When it makes things up, it makes up the data, and that's how I catch it. In competitive reports, that's 90% of the work.",
-        "author": "Lucía W.",
-        "role": "Consultant"
-      },
-      {
-        "quote": "It wrote me a persistence module, tests and all. Swift isn't its strong suit, you can tell, but it sends a decent first draft and doesn't make me fight basic syntax. For prototyping it's gold.",
-        "author": "Renata K.",
-        "role": "iOS dev"
-      }
-    ],
-    "communityLabel": "From the community"
   },
   "faq": {
     "title": "Questions? Answered.",
@@ -367,7 +300,93 @@
     "viewAll": "View all",
     "pagesCount": "pages",
     "providersGrid": "Model providers",
-    "platformsGrid": "Messaging platforms"
+    "platformsGrid": "Messaging platforms",
+    "searchPlaceholder": "Search the documentation…",
+    "searchButton": "Search",
+    "searchHint": "Opens the full search on alice-agent.stuko.dev",
+    "learningTitle": "Learning paths",
+    "learningSubtitle": "Pick a goal and follow the guide step by step.",
+    "paths": {
+      "first5": {
+        "title": "First 5 minutes",
+        "desc": "Install Alice, connect a model, and run your first task.",
+        "command": "curl -fsSL https://alice-agent.stuko.dev/install.sh | bash"
+      },
+      "telegram": {
+        "title": "Connect Telegram or Discord",
+        "desc": "Add a bot token and start the gateway to talk to Alice from your phone.",
+        "command": "export TELEGRAM_BOT_TOKEN=... && alice gateway start"
+      },
+      "cron": {
+        "title": "Automate with cron",
+        "desc": "Schedule briefings, reviews, and reminders that run themselves.",
+        "command": "alice cron create"
+      },
+      "skill": {
+        "title": "Create a skill",
+        "desc": "Start from an optional skill, adapt it to your workflow, and save it as reusable knowledge.",
+        "command": "alice skills install official/autonomous-ai-agents/antigravity-cli"
+      }
+    },
+    "popularTitle": "Popular pages",
+    "popularSubtitle": "What people open first.",
+    "popularPages": {
+      "quickstart": {
+        "title": "Quickstart",
+        "desc": "From installation to your first chat."
+      },
+      "configuration": {
+        "title": "Configuration",
+        "desc": "config.yaml, providers, and keys."
+      },
+      "telegram": {
+        "title": "Telegram",
+        "desc": "Bot, token, and gateway."
+      },
+      "cron": {
+        "title": "Cron jobs",
+        "desc": "Scheduled tasks in natural language."
+      },
+      "skills": {
+        "title": "Skills",
+        "desc": "How they work and how to install them."
+      },
+      "cli": {
+        "title": "CLI reference",
+        "desc": "Every command."
+      }
+    },
+    "categoriesTitle": "Browse by category",
+    "categoriesSubtitle": "The full documentation, organized like the real site.",
+    "categories": {
+      "gettingStarted": {
+        "title": "Getting Started",
+        "desc": "Installation, platforms, and updates."
+      },
+      "userGuide": {
+        "title": "User Guide",
+        "desc": "Configuration, CLI, desktop, memory, skills, and more."
+      },
+      "guides": {
+        "title": "Guides",
+        "desc": "Recipes for automation, PR review, and plugin building."
+      },
+      "integrations": {
+        "title": "Integrations",
+        "desc": "Model providers, messaging platforms, and MCP."
+      },
+      "reference": {
+        "title": "Reference",
+        "desc": "Commands, tools, catalogs, and environment variables."
+      },
+      "developerGuide": {
+        "title": "Developer Guide",
+        "desc": "Architecture, agent loop, and contributing."
+      }
+    },
+    "ctaTitle": "The complete documentation is one click away",
+    "ctaSubtitle": "Hundreds of pages, examples, and up-to-date reference.",
+    "ctaButton": "Open documentation"
   },
   "footer": {
     "links": "Links",
@@ -387,18 +406,37 @@
   "skillsPage": {
     "badge": "Skills catalog",
     "title": "Bundled skills",
-    "subtitle": "Every skill ships as a knowledge document Alice loads on demand. Explore the 85 that come out of the box — plus 600+ more via the Skills Hub.",
+    "subtitle": "86 bundled skills and 101 optional skills ready to install. Explore all 187 in the catalog, filterable by category and platform — plus 500+ more in the Skills Hub.",
     "search": "Search skills…",
     "allCategories": "All",
     "results": "skills",
     "moreTitle": "600+ more skills in the ecosystem",
-    "moreDesc": "Beyond the bundled ones, the Skills Hub offers 622 external and optional skills — from finance to research. Install them with alice skills install <name>.",
-    "docsCta": "Skills documentation"
+    "moreDesc": "Beyond the 187 in the catalog, the Skills Hub offers 521 external and optional skills — from finance to research. Install them with alice skills install <name>.",
+    "docsCta": "Skills documentation",
+    "tierAll": "All",
+    "tierBundled": "Bundled",
+    "tierOptional": "Optional",
+    "platform": "Platform",
+    "allPlatforms": "All platforms",
+    "category": "Category",
+    "loadMore": "Load more",
+    "installLabel": "Install",
+    "viewDocs": "View documentation",
+    "close": "Close",
+    "tagsLabel": "Tags",
+    "platformsLabel": "Platforms",
+    "descriptionLabel": "Description",
+    "empty": "No skills match the current filters.",
+    "sourceLabel": "Source",
+    "bundled": "Bundled",
+    "optional": "Optional",
+    "copy": "Copy",
+    "copied": "Copied"
   },
   "modelsPage": {
     "badge": "Model catalog",
     "title": "Supported models",
-    "subtitle": "Alice is model-agnostic. These are the curated models for the OpenRouter and Nous Portal pickers — any OpenAI-compatible endpoint works.",
+    "subtitle": "Alice is model-agnostic. OpenRouter is built in, and any OpenAI-compatible endpoint works.",
     "recommended": "Recommended",
     "updated": "Updated",
     "useAny": "Model not listed?",
@@ -412,7 +450,40 @@
     "all": "All",
     "scheduleLabel": "Schedule",
     "commandLabel": "Command",
-    "guideCta": "Full cron guide"
+    "guideCta": "Full cron guide",
+    "search": "Search blueprints…",
+    "results": "results",
+    "empty": "No blueprint matches your search.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "openInAlice": "Open in Alice",
+    "delivery": "Delivery",
+    "categories": {
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "email": "Email",
+      "general": "General"
+    },
+    "deliveryTargets": {
+      "origin": "Origin",
+      "local": "Local"
+    },
+    "howTitle": "How it works",
+    "howSubtitle": "From idea to automation in three steps.",
+    "howSteps": [
+      {
+        "title": "Pick a blueprint",
+        "desc": "Filter by category or search for the flow you need."
+      },
+      {
+        "title": "Adjust the parameters",
+        "desc": "Time, frequency, and delivery target."
+      },
+      {
+        "title": "Paste it into Alice",
+        "desc": "Copy the command or open it directly in the app."
+      }
+    ]
   },
   "faqPage": {
     "badge": "Frequently asked",
@@ -426,5 +497,45 @@
     "cliTitle": "First-class CLI",
     "cliDesc": "Commands to configure, schedule, and manage the agent without leaving the terminal.",
     "learnMore": "Learn more"
+  },
+  "stats": {
+    "stars": "GitHub Stars",
+    "skills": "Bundled skills",
+    "channels": "Channels"
+  },
+  "openSource": {
+    "badge": "Open source, in public",
+    "title": "Open source, in public",
+    "subtitle": "Alice is built in the open. Every number here comes straight from the repository and the release feed.",
+    "starsLabel": "GitHub stars",
+    "releaseLabel": "Latest release",
+    "licenseLabel": "License",
+    "licenseValue": "MIT",
+    "repoLabel": "Repository",
+    "repoValue": "Stuko0/alice-agent",
+    "discordLabel": "Community",
+    "discordValue": "Discord",
+    "repoCta": "View on GitHub",
+    "releaseCta": "View release",
+    "discordCta": "Join the Discord",
+    "note": "Stars and release are read from GitHub; the code and license are verifiable.",
+    "maintainer": "Maintained by Stuko0 and the community."
+  },
+  "showcase": {
+    "badge": "Real product",
+    "title": "See it in action",
+    "subtitle": "Screenshots of the agent you are about to install: terminal chat, web dashboard, and Kanban board.",
+    "tabs": {
+      "tui": "TUI / Chat",
+      "dashboard": "Dashboard",
+      "kanban": "Kanban"
+    },
+    "captions": {
+      "tui": "Terminal chat with streaming, tools, and approvals.",
+      "dashboard": "Sessions, channels, skills, MCP, and webhooks from the browser.",
+      "kanban": "Multi-agent work coordinated on a SQLite board."
+    },
+    "viewFeatures": "View all capabilities",
+    "fallback": "Preview coming soon."
   }
 }

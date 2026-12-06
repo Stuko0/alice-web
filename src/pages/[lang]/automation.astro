@@ -2,7 +2,7 @@
 import Layout from "../../components/Layout.astro";
 import { BlueprintsGrid } from "../../components/BlueprintsGrid";
 import { ScrollReveal } from "../../components/ScrollReveal";
-import { Zap, ArrowRight } from "lucide-react";
+import { Zap, ArrowRight, Search, Settings2, Send } from "lucide-react";
 import { getT } from "../../i18n.server";
 import blueprintsData from "../../../public/api/automation-blueprints.json";
 
@@ -43,6 +43,41 @@ const title = `${t.automationPage.title} — Alice Agent`;
     </div>
   </section>
 
+  <!-- How it works -->
+  <section class="relative overflow-hidden border-t border-rpm-highlight-low/60 bg-rpm-base py-20">
+    <div class="fabric-pattern"></div>
+    <div class="section-vignette"></div>
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="mb-10 text-center">
+        <h2 class="font-display text-3xl text-rpm-text sm:text-4xl text-balance">{t.automationPage.howTitle}</h2>
+        <p class="mt-3 text-rpm-muted">{t.automationPage.howSubtitle}</p>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3">
+        {t.automationPage.howSteps.map((step, i) => {
+          const icons = [Search, Settings2, Send];
+          const StepIcon = icons[i % icons.length];
+          const suits = ["♠", "♥", "♦"];
+          const suitClasses = ["suit-spade", "suit-heart", "suit-diamond"];
+          return (
+            <div class={`card-alice ${["border-suit-spade", "border-suit-heart", "border-suit-diamond"][i % 3]} ${["bg-suit-spade", "bg-suit-heart", "bg-suit-diamond"][i % 3]}`}>
+              <span class={`suit-watermark ${suitClasses[i % 3]}`}>{suits[i % 3]}</span>
+              <div class="p-6 pt-12">
+                <div class="mb-4 flex items-center gap-3">
+                  <span class={`inline-flex rounded-xl border-2 ${["border-suit-spade", "border-suit-heart", "border-suit-diamond"][i % 3]} bg-rpm-base/60 p-3 ${["text-rpm-iris", "text-rpm-love", "text-rpm-gold"][i % 3]}`}>
+                    <StepIcon class="h-5 w-5" />
+                  </span>
+                  <span class="font-display text-3xl text-rpm-highlight-high/60">0{i + 1}</span>
+                </div>
+                <h3 class="font-display text-lg text-rpm-text">{step.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-rpm-subtle">{step.desc}</p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
   <!-- Blueprints -->
   <section class="relative overflow-hidden bg-rpm-surface/20 py-24">
     <div class="fabric-pattern"></div>
@@ -61,6 +96,15 @@ const title = `${t.automationPage.title} — Alice Agent`;
           title: t.automationPage.title,
           subtitle: t.automationPage.subtitle,
           guideCta: t.automationPage.guideCta,
+          search: t.automationPage.search,
+          results: t.automationPage.results,
+          empty: t.automationPage.empty,
+          copy: t.automationPage.copy,
+          copied: t.automationPage.copied,
+          openInAlice: t.automationPage.openInAlice,
+          delivery: t.automationPage.delivery,
+          categories: t.automationPage.categories,
+          deliveryTargets: t.automationPage.deliveryTargets,
         }}
       />
 

@@ -18,14 +18,13 @@ Alice Agent can run as a Telegram bot — giving you a personal AI assistant rig
 
 ```bash
 # 1. Create your bot with BotFather and copy the token
-# 2. Configure Alice
-alice config set gateways.telegram true
-alice config set gateways.telegram_token YOUR_BOT_TOKEN
+# 2. Export the token as a secret (never commit it to config.yaml)
+export TELEGRAM_BOT_TOKEN=YOUR_BOT_TOKEN
 alice config set model.provider openrouter
 alice config set model.api_key YOUR_API_KEY
 
 # 3. Start the gateway
-alice gateway
+alice gateway start
 ```
 
 That is it. Send a message to your bot and Alice responds.
@@ -42,9 +41,8 @@ That is it. Send a message to your bot and Alice responds.
 The same Alice instance can serve Telegram AND Discord AND Slack simultaneously. One gateway process, all platforms:
 
 ```bash
-alice config set gateways.discord true
-alice config set gateways.discord_token YOUR_DISCORD_TOKEN
-alice gateway
+export DISCORD_BOT_TOKEN=YOUR_DISCORD_TOKEN
+alice gateway start
 ```
 
 ## Tips

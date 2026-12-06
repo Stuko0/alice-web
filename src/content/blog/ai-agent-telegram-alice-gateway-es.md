@@ -17,11 +17,10 @@ Alice Agent puede ejecutarse como un bot de Telegram — dandote un asistente IA
 ## Configuracion
 
 ```bash
-alice config set gateways.telegram true
-alice config set gateways.telegram_token TU_TOKEN
+export TELEGRAM_BOT_TOKEN=TU_TOKEN
 alice config set model.provider openrouter
 alice config set model.api_key TU_API_KEY
-alice gateway
+alice gateway start
 ```
 
 Listo. Envua un mensaje a tu bot y Alice responde.

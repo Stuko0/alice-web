@@ -47,7 +47,7 @@
   },
   "featuresGrid": {
     "title": "Hecho para makers",
-    "subtitle": "Cada capacidad es una isla Astro: interactiva solo donde importa."
+    "subtitle": "Cada capacidad resuelve un problema real: memoria, canales, automatización y código, sin ataduras a la nube."
   },
   "features": {
     "persistentMemory": "Memoria persistente",
@@ -60,8 +60,6 @@
     "scheduledDesc": "Crea cron jobs, recordatorios y pipelines que siguen ejecutándose mientras descansas.",
     "sandbox": "Sandboxing seguro",
     "sandboxDesc": "Cada subagente trabaja en un contexto aislado para evitar conflictos y riesgos.",
-    "astroIslands": "Astro Islands",
-    "astroIslandsDesc": "Hidratación selectiva: animaciones e interactividad solo donde se necesitan.",
     "cli": "CLI nativo",
     "cliDesc": "Controla todo el agente desde la terminal con un conjunto de comandos consistente y rápido.",
     "integrations": "Integraciones",
@@ -73,7 +71,9 @@
     "visual": "Diseño visual",
     "visualDesc": "Genera imágenes, diagramas, arte ASCII y artefactos web pulidos bajo demanda.",
     "code": "Código de calidad",
-    "codeDesc": "Escribe, revisa, refactoriza y prueba código en múltiples lenguajes y frameworks."
+    "codeDesc": "Escribe, revisa, refactoriza y prueba código en múltiples lenguajes y frameworks.",
+    "multiChannel": "Multi-canal",
+    "multiChannelDesc": "La misma memoria y las mismas skills en Telegram, Discord, Slack, WhatsApp y más de 20 plataformas."
   },
   "why": {
     "title": "Por qué los desarrolladores eligen Alice",
@@ -145,73 +145,6 @@
         "desc": "Ejecuta tareas en subagentes aislados para que las malas ideas nunca rompan tu entorno principal."
       }
     ]
-  },
-  "testimonials": {
-    "title": "Qué dicen los primeros usuarios",
-    "subtitle": "Makers que usan Alice para enviar más rápido.",
-    "items": [
-      {
-        "quote": "Dejé de saltar entre el chat de la IA, la terminal y Notion. Alice mantiene el contexto entre sesiones, así que ya no tengo que repetírselo todo. La primera semana le delegué las tareas repetitivas del deploy; ahora no las toco.",
-        "author": "Alex M.",
-        "role": "Indie hacker"
-      },
-      {
-        "quote": "Tengo un cron a las 8 que revisa el estado del staging, resume los PRs abiertos y me lo manda a Telegram antes del café. Me ahorra media hora de clicking cada mañana, que es justo la media hora que nunca tenía.",
-        "author": "Marta G.",
-        "role": "Backend dev, fintech"
-      },
-      {
-        "quote": "El 80% de mi trabajo es escribir queries y verificar que el resultado no sea mentira. Le describo la tabla que necesito y en dos iteraciones tengo la query funcionando. Todavía reviso el SQL, pero ya no arranco de cero.",
-        "author": "Dani R.",
-        "role": "Data engineer"
-      },
-      {
-        "quote": "Le paso el borrador de mi newsletter y me lo devuelve en mi tono, no en tono IA. Sin \"además\" cada tres líneas ni la pasión por las listas de tres. Se nota cuando algo se escribió con prisa, y esto no se escribió con prisa.",
-        "author": "Julián P.",
-        "role": "Solopreneur"
-      },
-      {
-        "quote": "Le pedí que revisara los runbooks del server viejo y los reescribiera con lo que encontró. Tres horas después tenía documentación actualizada y me faltó tiempo para leerla. La memoria guarda las decisiones, no solo los comandos.",
-        "author": "Sofía L.",
-        "role": "Sysadmin"
-      },
-      {
-        "quote": "Odio hacer code review un viernes a las 6. Ahora el agente pre-revisa los diffs y me deja los comentarios serios en el tablero; yo entro a decidir, no a leer todo. Igual firmo lo que mergeo, pero firmo mejor informado.",
-        "author": "Nico V.",
-        "role": "Frontend dev"
-      },
-      {
-        "quote": "Cada lunes el equipo recibe un resumen de qué se mergeó, qué se trabó y qué quedó en el limbo del WIP. Yo solo reviso que no diga tonterías. De momento, dice menos tonterías que mi propio resumen manual.",
-        "author": "Carolina F.",
-        "role": "Tech lead"
-      },
-      {
-        "quote": "Existía una suite de regresión que nadie tocaba desde 2024. Le pedí a Alice que la levantara, arreglara lo roto y documentara por qué había roto. Corrió en CI al día siguiente. Nadie más tocó nada.",
-        "author": "Ignacio T.",
-        "role": "QA automation"
-      },
-      {
-        "quote": "Los tickets llegan con contexto técnico pegado de la última conversación con el equipo. No es perfecto, pero bastante mejor que \"hacer el botón mejor\" sin más datos.",
-        "author": "Paula S.",
-        "role": "Product manager"
-      },
-      {
-        "quote": "El agente escucha el canal de incidentes, arma la timeline y la postea cuando cerramos. Antes esa timeline la escribía yo, a la noche, con sueño. Ahora solo reviso antes de publicar.",
-        "author": "Tomás B.",
-        "role": "DevOps"
-      },
-      {
-        "quote": "Le pido que investigue y me devuelva los links para verificar. Cuando inventa, le inventa a los datos, y ahí me doy cuenta. En informes de competencia, eso es el 90% del trabajo.",
-        "author": "Lucía W.",
-        "role": "Consultora"
-      },
-      {
-        "quote": "Me escribió un módulo de persistencia con tests y todo. Swift no es su fuerte, se nota, pero manda el primer borrador decente y no me hace pelear con la sintaxis básica. Para prototipar es oro.",
-        "author": "Renata K.",
-        "role": "iOS dev"
-      }
-    ],
-    "communityLabel": "De la comunidad"
   },
   "faq": {
     "title": "¿Preguntas? Respondidas.",
@@ -367,7 +300,93 @@
     "viewAll": "Ver todo",
     "pagesCount": "páginas",
     "providersGrid": "Proveedores de modelos",
-    "platformsGrid": "Plataformas de mensajería"
+    "platformsGrid": "Plataformas de mensajería",
+    "searchPlaceholder": "Buscar en la documentación…",
+    "searchButton": "Buscar",
+    "searchHint": "Abre el buscador completo en alice-agent.stuko.dev",
+    "learningTitle": "Rutas de aprendizaje",
+    "learningSubtitle": "Elige un objetivo y sigue la guía paso a paso.",
+    "paths": {
+      "first5": {
+        "title": "Primeros 5 minutos",
+        "desc": "Instala Alice, conecta un modelo y lanza tu primera tarea.",
+        "command": "curl -fsSL https://alice-agent.stuko.dev/install.sh | bash"
+      },
+      "telegram": {
+        "title": "Conecta Telegram o Discord",
+        "desc": "Añade un token de bot y arranca el gateway para hablar con Alice desde el móvil.",
+        "command": "export TELEGRAM_BOT_TOKEN=... && alice gateway start"
+      },
+      "cron": {
+        "title": "Automatiza con cron",
+        "desc": "Programa briefings, revisiones y recordatorios que se ejecutan solos.",
+        "command": "alice cron create"
+      },
+      "skill": {
+        "title": "Crea una skill",
+        "desc": "Parte de una skill opcional, adáptala a tu flujo y guárdala como conocimiento reutilizable.",
+        "command": "alice skills install official/autonomous-ai-agents/antigravity-cli"
+      }
+    },
+    "popularTitle": "Páginas populares",
+    "popularSubtitle": "Las que la gente abre primero.",
+    "popularPages": {
+      "quickstart": {
+        "title": "Inicio rápido",
+        "desc": "De la instalación al primer chat."
+      },
+      "configuration": {
+        "title": "Configuración",
+        "desc": "config.yaml, proveedores y claves."
+      },
+      "telegram": {
+        "title": "Telegram",
+        "desc": "Bot, token y gateway."
+      },
+      "cron": {
+        "title": "Cron jobs",
+        "desc": "Tareas programadas con lenguaje natural."
+      },
+      "skills": {
+        "title": "Skills",
+        "desc": "Cómo funcionan y cómo instalarlas."
+      },
+      "cli": {
+        "title": "Referencia CLI",
+        "desc": "Todos los comandos."
+      }
+    },
+    "categoriesTitle": "Explora por categoría",
+    "categoriesSubtitle": "La documentación completa, organizada como el sitio real.",
+    "categories": {
+      "gettingStarted": {
+        "title": "Primeros pasos",
+        "desc": "Instalación, plataformas y actualizaciones."
+      },
+      "userGuide": {
+        "title": "Guía de uso",
+        "desc": "Configuración, CLI, escritorio, memoria, skills y más."
+      },
+      "guides": {
+        "title": "Guías",
+        "desc": "Recetas para automatizar, revisar PRs y construir plugins."
+      },
+      "integrations": {
+        "title": "Integraciones",
+        "desc": "Proveedores de modelos, plataformas y MCP."
+      },
+      "reference": {
+        "title": "Referencia",
+        "desc": "Comandos, herramientas, catálogos y variables."
+      },
+      "developerGuide": {
+        "title": "Guía para desarrolladores",
+        "desc": "Arquitectura, agent loop y contribución."
+      }
+    },
+    "ctaTitle": "La documentación completa está a un clic",
+    "ctaSubtitle": "Cientos de páginas, ejemplos y referencia actualizada.",
+    "ctaButton": "Abrir documentación"
   },
   "footer": {
     "links": "Enlaces",
@@ -387,18 +406,37 @@
   "skillsPage": {
     "badge": "Catálogo de skills",
     "title": "Skills incluidas",
-    "subtitle": "Cada skill llega como un documento de conocimiento que Alice carga bajo demanda. Explora las 85 que incluye de fábrica — y 600+ más disponibles vía el Skills Hub.",
+    "subtitle": "86 skills incluidas de fábrica y 101 opcionales listas para instalar. Explora las 187 del catálogo, filtrables por categoría y plataforma — más 500+ en el Skills Hub.",
     "search": "Buscar skills…",
     "allCategories": "Todas",
     "results": "skills",
     "moreTitle": "600+ skills más en el ecosistema",
-    "moreDesc": "Además de las incluidas, el Skills Hub ofrece 622 skills externas y opcionales — de finanzas a investigación. Instálalas con alice skills install <nombre>.",
-    "docsCta": "Documentación de skills"
+    "moreDesc": "Además de las 187 del catálogo, el Skills Hub ofrece 521 skills externas y opcionales — de finanzas a investigación. Instálalas con alice skills install <nombre>.",
+    "docsCta": "Documentación de skills",
+    "tierAll": "Todas",
+    "tierBundled": "Incluidas",
+    "tierOptional": "Opcionales",
+    "platform": "Plataforma",
+    "allPlatforms": "Todas las plataformas",
+    "category": "Categoría",
+    "loadMore": "Cargar más",
+    "installLabel": "Instalar",
+    "viewDocs": "Ver documentación",
+    "close": "Cerrar",
+    "tagsLabel": "Etiquetas",
+    "platformsLabel": "Plataformas",
+    "descriptionLabel": "Descripción",
+    "empty": "No hay skills que coincidan con los filtros.",
+    "sourceLabel": "Origen",
+    "bundled": "Incluida",
+    "optional": "Opcional",
+    "copy": "Copiar",
+    "copied": "Copiado"
   },
   "modelsPage": {
     "badge": "Catálogo de modelos",
     "title": "Modelos soportados",
-    "subtitle": "Alice es agnóstica al modelo. Estos son los modelos curados para los pickers de OpenRouter y Nous Portal — cualquier endpoint OpenAI-compatible funciona.",
+    "subtitle": "Alice es agnóstica al modelo. OpenRouter viene integrado y cualquier endpoint OpenAI-compatible funciona.",
     "recommended": "Recomendado",
     "updated": "Actualizado",
     "useAny": "¿Tu modelo no está?",
@@ -412,7 +450,40 @@
     "all": "Todos",
     "scheduleLabel": "Programación",
     "commandLabel": "Comando",
-    "guideCta": "Guía completa de cron"
+    "guideCta": "Guía completa de cron",
+    "search": "Buscar blueprints…",
+    "results": "resultados",
+    "empty": "Ningún blueprint coincide con tu búsqueda.",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "openInAlice": "Abrir en Alice",
+    "delivery": "Entrega",
+    "categories": {
+      "daily": "Diarios",
+      "weekly": "Semanales",
+      "email": "Email",
+      "general": "General"
+    },
+    "deliveryTargets": {
+      "origin": "Origen",
+      "local": "Local"
+    },
+    "howTitle": "Cómo funciona",
+    "howSubtitle": "De la idea a una automatización en tres pasos.",
+    "howSteps": [
+      {
+        "title": "Elige un blueprint",
+        "desc": "Filtra por categoría o busca el flujo que necesitas."
+      },
+      {
+        "title": "Ajusta los parámetros",
+        "desc": "Hora, frecuencia y destino de entrega."
+      },
+      {
+        "title": "Pégalo en Alice",
+        "desc": "Copia el comando o ábrelo directamente en la app."
+      }
+    ]
   },
   "faqPage": {
     "badge": "Preguntas frecuentes",
@@ -426,5 +497,45 @@
     "cliTitle": "CLI de primera clase",
     "cliDesc": "Comandos para configurar, programar y gestionar el agente sin salir de la terminal.",
     "learnMore": "Saber más"
+  },
+  "stats": {
+    "stars": "Estrellas en GitHub",
+    "skills": "Skills incluidas",
+    "channels": "Canales"
+  },
+  "openSource": {
+    "badge": "Open source, en público",
+    "title": "Open source, en público",
+    "subtitle": "Alice se construye en público. Cada número sale directamente del repositorio y del feed de releases.",
+    "starsLabel": "Estrellas en GitHub",
+    "releaseLabel": "Último release",
+    "licenseLabel": "Licencia",
+    "licenseValue": "MIT",
+    "repoLabel": "Repositorio",
+    "repoValue": "Stuko0/alice-agent",
+    "discordLabel": "Comunidad",
+    "discordValue": "Discord",
+    "repoCta": "Ver en GitHub",
+    "releaseCta": "Ver release",
+    "discordCta": "Unirse al Discord",
+    "note": "Estrellas y último release se leen de GitHub; el código y la licencia son verificables.",
+    "maintainer": "Mantenido por Stuko0 y la comunidad."
+  },
+  "showcase": {
+    "badge": "Producto real",
+    "title": "Míralo en acción",
+    "subtitle": "Capturas del agente que vas a instalar: chat en terminal, dashboard web y tablero Kanban.",
+    "tabs": {
+      "tui": "TUI / Chat",
+      "dashboard": "Dashboard",
+      "kanban": "Kanban"
+    },
+    "captions": {
+      "tui": "Chat en terminal con streaming, herramientas y aprobaciones.",
+      "dashboard": "Sesiones, canales, skills, MCP y webhooks desde el navegador.",
+      "kanban": "Trabajo multi-agente coordinado en un tablero SQLite."
+    },
+    "viewFeatures": "Ver todas las capacidades",
+    "fallback": "Vista previa disponible próximamente."
   }
 }

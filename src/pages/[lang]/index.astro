@@ -7,7 +7,8 @@ import Stats from "../../components/Stats.astro";
 import WhyAlice from "../../components/WhyAlice.astro";
 import HowItWorks from "../../components/HowItWorks.astro";
 import UseCases from "../../components/UseCases.astro";
-import Testimonials from "../../components/Testimonials.astro";
+import OpenSource from "../../components/OpenSource.astro";
+import { Showcase } from "../../components/Showcase";
 import FAQ from "../../components/FAQ.astro";
 import Roadmap from "../../components/Roadmap.astro";
 import DesktopDownload from "../../components/DesktopDownload.astro";
@@ -18,6 +19,7 @@ import { FeatureCard } from "../../components/FeatureCard";
 import { ArrowRight, Heart } from "lucide-react";
 import { getT } from "../../i18n.server";
 import { getLatestRelease, getStars } from "../../lib/releases";
+import skillsData from "../../../public/api/skills.json";
 
 export const getStaticPaths = () => [{ params: { lang: "es" } }, { params: { lang: "en" } }, { params: { lang: "it" } }];
 
@@ -32,8 +34,38 @@ const features = [
   { iconName: "Heart" as const, title: t.features.creative, desc: t.features.creativeDesc, color: "love" as const },
   { iconName: "Clock" as const, title: t.features.scheduled, desc: t.features.scheduledDesc, color: "gold" as const },
   { iconName: "Shield" as const, title: t.features.sandbox, desc: t.features.sandboxDesc, color: "pine" as const },
-  { iconName: "Sparkles" as const, title: t.features.astroIslands, desc: t.features.astroIslandsDesc, color: "rose" as const },
+  { iconName: "Globe" as const, title: t.features.multiChannel, desc: t.features.multiChannelDesc, color: "rose" as const },
 ];
+
+const showcaseTabs = [
+  {
+    id: "tui" as const,
+    label: t.showcase.tabs.tui,
+    caption: t.showcase.captions.tui,
+    src: "/img/dashboard/chat.webp",
+    alt: t.showcase.tabs.tui,
+    href: `/${lng}/features`,
+  },
+  {
+    id: "dashboard" as const,
+    label: t.showcase.tabs.dashboard,
+    caption: t.showcase.captions.dashboard,
+    src: "/img/dashboard/admin-sessions.webp",
+    alt: t.showcase.tabs.dashboard,
+    href: `/${lng}/features`,
+  },
+  {
+    id: "kanban" as const,
+    label: t.showcase.tabs.kanban,
+    caption: t.showcase.captions.kanban,
+    src: "/img/kanban/01-board-overview.webp",
+    alt: t.showcase.tabs.kanban,
+    href: `/${lng}/features`,
+  },
+];
+
+const REPO_URL = "https://github.com/Stuko0/alice-agent";
+const DISCORD_URL = "https://discord.gg/Stuko";
 
 const slidesText = [
   { title: t.featurePreview.slides.memory, desc: t.features.persistentMemoryDesc },
@@ -47,6 +79,7 @@ const slidesText = [
 const title = `Alice Agent — ${t.hero.title}`;
 const description = t.hero.description;
 const version = release.version;
+const bundledSkills = String((skillsData as { meta: { bundledSkills: number } }).meta.bundledSkills);
 ---
 
 <Layout title={title} description={description}>
@@ -72,7 +105,12 @@ const version = release.version;
     </div>
   </HeroSection>
 
-  <Stats stars={String(stars)} version={release.version} langs="3" />
+  <Stats
+    stars={String(stars)}
+    skills={bundledSkills}
+    channels="21+"
+    labels={t.stats}
+  />
 
   <WhyAlice
     title={t.why.title}
@@ -86,6 +124,16 @@ const version = release.version;
     title={t.how.title}
     subtitle={t.how.subtitle}
     steps={t.how.steps}
+  />
+
+  <Showcase
+    client:visible
+    badge={t.showcase.badge}
+    title={t.showcase.title}
+    subtitle={t.showcase.subtitle}
+    tabs={showcaseTabs}
+    cta={t.showcase.viewFeatures}
+    fallback={t.showcase.fallback}
   />
 
   <UseCases
@@ -155,10 +203,13 @@ const version = release.version;
     </div>
   </section>
 
-  <Testimonials
-    title={t.testimonials.title}
-    subtitle={t.testimonials.subtitle}
-    testimonials={t.testimonials.items}
+  <OpenSource
+    stars={String(stars)}
+    version={version}
+    releaseUrl={release.pageUrl}
+    repoUrl={REPO_URL}
+    discordUrl={DISCORD_URL}
+    labels={t.openSource}
   />
 
   <FAQ

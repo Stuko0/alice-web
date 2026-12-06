@@ -98,7 +98,22 @@ let cached: Promise<ReleaseInfo> | null = null;
 // Real GitHub star count, fetched at build time (never hardcoded).
 // The fallback is the last known count so a rate-limited API cannot break the build.
 let starsCached: Promise<number> | null = null;
-const FALLBACK_STARS = 1;
+const FALLBACK_STARS = 2;
+
+/** Unauthenticated GitHub API is rate-limited on shared build IPs. ungh.cc is a read-only mirror. */
+async function fetchStarsFromMirror(): Promise<number | null> {
+  try {
+    const res = await fetch(`https://ungh.cc/repos/${REPO}`, {
+      headers: { "User-Agent": "alice-web", Accept: "application/json" },
+    });
+    if (!res.ok) throw new Error(`ungh ${res.status}`);
+    const payload = (await res.json()) as { repo?: { stars?: number } };
+    return typeof payload.repo?.stars === "number" ? payload.repo.stars : null;
+  } catch (err) {
+    console.warn(`[stars] mirror unreachable: ${err}`);
+    return null;
+  }
+}
 
 export async function getStars(): Promise<number> {
   starsCached ??= (async () => {
@@ -110,7 +125,9 @@ export async function getStars(): Promise<number> {
       const repo = await res.json();
       return typeof repo.stargazers_count === "number" ? repo.stargazers_count : FALLBACK_STARS;
     } catch (err) {
-      console.warn(`[stars] GitHub API unreachable, using fallback: ${err}`);
+      console.warn(`[stars] GitHub API unreachable, trying mirror: ${err}`);
+      const mirror = await fetchStarsFromMirror();
+      if (mirror !== null) return mirror;
       starsCached = null;
       return FALLBACK_STARS;
     }
