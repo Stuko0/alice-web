@@ -503,24 +503,6 @@
     "skills": "Skills incluidas",
     "channels": "Canales"
   },
-  "openSource": {
-    "badge": "Open source, en público",
-    "title": "Open source, en público",
-    "subtitle": "Alice se construye en público. Cada número sale directamente del repositorio y del feed de releases.",
-    "starsLabel": "Estrellas en GitHub",
-    "releaseLabel": "Último release",
-    "licenseLabel": "Licencia",
-    "licenseValue": "MIT",
-    "repoLabel": "Repositorio",
-    "repoValue": "Stuko0/alice-agent",
-    "discordLabel": "Comunidad",
-    "discordValue": "Discord",
-    "repoCta": "Ver en GitHub",
-    "releaseCta": "Ver release",
-    "discordCta": "Unirse al Discord",
-    "note": "Estrellas y último release se leen de GitHub; el código y la licencia son verificables.",
-    "maintainer": "Mantenido por Stuko0 y la comunidad."
-  },
   "showcase": {
     "badge": "Producto real",
     "title": "Míralo en acción",

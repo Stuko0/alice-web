@@ -503,24 +503,6 @@
     "skills": "Bundled skills",
     "channels": "Channels"
   },
-  "openSource": {
-    "badge": "Open source, in public",
-    "title": "Open source, in public",
-    "subtitle": "Alice is built in the open. Every number here comes straight from the repository and the release feed.",
-    "starsLabel": "GitHub stars",
-    "releaseLabel": "Latest release",
-    "licenseLabel": "License",
-    "licenseValue": "MIT",
-    "repoLabel": "Repository",
-    "repoValue": "Stuko0/alice-agent",
-    "discordLabel": "Community",
-    "discordValue": "Discord",
-    "repoCta": "View on GitHub",
-    "releaseCta": "View release",
-    "discordCta": "Join the Discord",
-    "note": "Stars and release are read from GitHub; the code and license are verifiable.",
-    "maintainer": "Maintained by Stuko0 and the community."
-  },
   "showcase": {
     "badge": "Real product",
     "title": "See it in action",

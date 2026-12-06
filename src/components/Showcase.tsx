@@ -106,12 +106,12 @@ export function Showcase({ badge, title, subtitle, tabs, cta, fallback }: Showca
   const Icon = tabIcons[current.id];
 
   return (
-    <section id="showcase" className="relative overflow-hidden bg-rpm-surface/20 py-24">
+    <section id="showcase" className="relative overflow-hidden bg-rpm-surface/20 py-12">
       <div className="fabric-pattern" />
       <div className="section-vignette" />
 
       <div className="mx-auto max-w-7xl px-6">
-        <div className="mb-10 text-center">
+        <div className="mb-6 text-center">
           <div className="header-ornate">
             <span className="suit-spade">♠</span>
             <span className="line" style={{ background: "linear-gradient(90deg, transparent, var(--color-rpm-foam))" }} />

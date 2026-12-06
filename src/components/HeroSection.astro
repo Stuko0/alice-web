@@ -14,7 +14,7 @@ const { badge, title, description, primaryCta, secondaryCta, lng } = Astro.props
 const suits = ["♠", "♥", "♦", "♣"];
 ---
 
-<section class="relative flex min-h-[92vh] items-center overflow-hidden border-b border-rpm-highlight-low/60 bg-rpm-base">
+<section class="relative flex min-h-[80vh] items-center overflow-hidden border-b border-rpm-highlight-low/60 bg-rpm-base">
   <div class="fabric-pattern"></div>
   <div class="glow-orb glow-orb-1" style="background: var(--color-rpm-iris)"></div>
   <div class="glow-orb glow-orb-2" style="background: var(--color-rpm-love)"></div>
@@ -23,7 +23,7 @@ const suits = ["♠", "♥", "♦", "♣"];
   <div class="absolute top-24 left-6 text-6xl font-bold text-rpm-iris/5 select-none hidden md:block" aria-hidden>♠</div>
   <div class="absolute bottom-32 right-8 text-6xl font-bold text-rpm-love/5 select-none hidden md:block" aria-hidden>♥</div>
 
-  <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 lg:grid-cols-2">
+  <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-14 lg:grid-cols-2">
     <div class="space-y-8">
       <div class="inline-flex items-center gap-2 rounded-full border border-rpm-foam/40 bg-rpm-foam/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-rpm-text">
         <Sparkles class="h-3.5 w-3.5" />
