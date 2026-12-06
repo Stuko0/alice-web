@@ -513,7 +513,7 @@
       "kanban": "Kanban"
     },
     "captions": {
-      "tui": "Terminal chat with streaming, tools, and approvals.",
+      "tui": "Terminal chat with streaming, tools, approvals, and session orchestration.",
       "dashboard": "Sessions, channels, skills, MCP, and webhooks from the browser.",
       "kanban": "Multi-agent work coordinated on a SQLite board."
     },
