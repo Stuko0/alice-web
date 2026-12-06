@@ -16,12 +16,12 @@
   },
   "hero": {
     "badge": "Open Source • MIT License",
-    "title": "Tu asistente personal. En tu máquina. Con memoria.",
+    "title": "Pregunta una vez. Alice se acuerda.",
     "description": "Alice vive en tu ordenador, recuerda lo que le cuentas y te ayuda con el correo, la agenda, los documentos y las tareas que nunca acabas. Tus datos se quedan contigo.",
     "terminal": "Terminal",
     "primaryCta": "Descargar Alice",
     "secondaryCta": "Ver una demo",
-    "metaTitle": "Alice Agent — Tu asistente personal con memoria"
+    "metaTitle": "Alice Agent — Pregunta una vez. Alice se acuerda."
   },
   "platforms": {
     "title": "Descargar para tu sistema",
