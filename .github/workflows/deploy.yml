@@ -21,10 +21,7 @@ jobs:
       - uses: actions/checkout@v4
 
       # Documentation site (Docusaurus) lives in the alice-agent repo and is
-      # published under /docs/ of this same domain. scripts/docs-upstream.patch
-      # carries the fixes needed to build it (stale sidebar ids, redirect
-      # config, trailingSlash, userStories.json); drop it once those land
-      # upstream in Stuko0/alice-agent.
+      # published under /docs/ of this same domain.
       - uses: actions/checkout@v4
         with:
           repository: Stuko0/alice-agent
@@ -52,9 +49,6 @@ jobs:
 
       - name: Install python deps for docs extraction
         run: pip install pyyaml==6.0.3
-
-      - name: Apply docs build fixes
-        run: git -C alice-agent apply "$GITHUB_WORKSPACE/scripts/docs-upstream.patch"
 
       - name: Extract skill metadata for the docs site
         working-directory: alice-agent/website
