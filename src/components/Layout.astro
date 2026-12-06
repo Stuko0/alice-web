@@ -51,19 +51,27 @@ const navLabels = {
     <meta id="theme-color-meta" name="theme-color" content="#191724" />
     <script is:inline>
       (function () {
-        var t = null;
-        try {
-          t = localStorage.getItem("theme");
-        } catch (e) {}
-        if (t !== "light" && t !== "dark") {
-          t =
-            window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches
-              ? "light"
-              : "dark";
+        function applyTheme() {
+          var t = null;
+          try {
+            t = localStorage.getItem("theme");
+          } catch (e) {}
+          if (t !== "light" && t !== "dark") {
+            t =
+              window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches
+                ? "light"
+                : "dark";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+          var m = document.getElementById("theme-color-meta");
+          if (m) m.setAttribute("content", t === "dark" ? "#191724" : "#ede7db");
         }
-        document.documentElement.setAttribute("data-theme", t);
-        var m = document.getElementById("theme-color-meta");
-        if (m) m.setAttribute("content", t === "dark" ? "#191724" : "#ede7db");
+        applyTheme();
+        // Astro's ClientRouter swaps the document on navigation, which drops
+        // the <html data-theme> attribute. Re-apply the stored theme after
+        // every swap so light mode survives page changes.
+        document.addEventListener("astro:after-swap", applyTheme);
+        document.addEventListener("astro:page-load", applyTheme);
       })();
     </script>
     <meta name="generator" content={Astro.generator} />

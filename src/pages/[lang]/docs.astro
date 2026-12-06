@@ -193,15 +193,15 @@ const docSections = [
           const suitColor = ["suit-spade", "suit-heart", "suit-diamond", "suit-club"][i % 4];
           return (
             <ScrollReveal client:visible delay={(i % 4) * 0.08}>
-              <a href={DOCS_BASE + path.href} target="_blank" rel="noopener noreferrer" class={`card-alice group block h-full ${path.border} ${path.bg}`}>
+              <a href={DOCS_BASE + path.href} target="_blank" rel="noopener noreferrer" class={`card-alice group block h-full min-w-0 ${path.border} ${path.bg}`}>
                 <span class={`suit-watermark ${suitColor}`}>{suit}</span>
-                <div class="flex h-full flex-col p-6 pt-12">
+                <div class="flex h-full min-w-0 flex-col p-6 pt-12">
                   <div class={`mb-4 inline-flex rounded-xl border-2 ${path.border} bg-rpm-base/60 p-3 ${path.color}`}>
                     <Icon class="h-5 w-5" />
                   </div>
                   <h3 class="font-display text-lg text-rpm-text">{copy.title}</h3>
                   <p class="mt-2 flex-1 text-sm leading-relaxed text-rpm-subtle">{copy.desc}</p>
-                  <pre class="mt-4 overflow-x-auto rounded-lg border border-rpm-highlight-med/40 bg-rpm-base/80 px-3 py-2 font-mono text-[11px] leading-relaxed text-rpm-subtle"><code>{copy.command}</code></pre>
+                  <pre class="mt-4 max-w-full overflow-hidden whitespace-pre-wrap break-all rounded-lg border border-rpm-highlight-med/40 bg-rpm-base/80 px-3 py-2 font-mono text-[11px] leading-relaxed text-rpm-subtle"><code>{copy.command}</code></pre>
                   <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-rpm-iris transition group-hover:text-rpm-foam">
                     {t.docs.viewAll} <ArrowRight class="h-3 w-3" />
                   </span>
@@ -280,7 +280,7 @@ const docSections = [
                 <span class={`suit-watermark ${sec.color}`}>{sec.suit}</span>
                 <span class={`suit-corner suit-corner-tl ${sec.color}`}>{sec.suit}</span>
                 <span class={`suit-corner suit-corner-br ${sec.color}`}>{sec.suit}</span>
-                <div class="flex h-full flex-col p-6 pt-12">
+                <div class="flex h-full min-w-0 flex-col p-6 pt-12">
                   <div class="mb-2 flex items-center justify-between gap-3">
                     <h3 class="font-display text-xl text-rpm-text">{copy.title}</h3>
                     <span class="shrink-0 text-xs text-rpm-muted">{sec.pages.length} {t.docs.pagesCount}</span>
