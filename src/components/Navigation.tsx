@@ -45,7 +45,7 @@ export function Navigation({ currentPath, lng, labels }: NavigationProps) {
   const resolvedHref = (href: string) => (href === "/" ? `/${lng}` : `/${lng}${href}`);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-rpm-highlight-low/60 bg-rpm-base/80 glass">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-rpm-highlight-low/60 bg-rpm-base">
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
         <a href={`/${lng}`} className="group flex items-center gap-2.5">
           <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-rpm-iris/40 bg-rpm-surface text-rpm-iris transition group-hover:scale-105">
@@ -111,7 +111,7 @@ export function Navigation({ currentPath, lng, labels }: NavigationProps) {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="overflow-hidden border-t border-rpm-highlight-low/60 bg-rpm-base/95 backdrop-blur-xl md:hidden"
+            className="overflow-hidden border-t border-rpm-highlight-low/60 bg-rpm-base md:hidden"
           >
             <div className="flex flex-col gap-3 px-6 py-5">
               {links.map(({ key, href }, i) => {

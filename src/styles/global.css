@@ -184,6 +184,17 @@ body {
   height: 1px;
 }
 
+/* Decorative layers must never paint over the section content. */
+.section-vignette,
+.fabric-pattern,
+.glow-orb {
+  z-index: 0;
+}
+.section-vignette + * {
+  position: relative;
+  z-index: 1;
+}
+
 /* Section vignette overlay */
 .section-vignette {
   position: absolute;
