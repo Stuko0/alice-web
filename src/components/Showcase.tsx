@@ -150,7 +150,7 @@ export function Showcase({ badge, title, subtitle, tabs, cta, fallback }: Showca
           })}
         </div>
 
-        <div className="mt-8 grid items-center gap-8 lg:grid-cols-[1.6fr_1fr]">
+        <div className="mt-8 space-y-6">
           <motion.div
             layout
             className="card-alice border-suit-spade bg-suit-spade"
@@ -178,7 +178,7 @@ export function Showcase({ badge, title, subtitle, tabs, cta, fallback }: Showca
                       height="750"
                       loading="lazy"
                       onError={() => setFailed((prev) => ({ ...prev, [current.id]: true }))}
-                      className="aspect-[16/10] w-full rounded-xl border border-rpm-highlight-med/40 object-cover"
+                      className="w-full rounded-xl border border-rpm-highlight-med/40 bg-rpm-base object-contain"
                     />
                   )}
                 </motion.div>
@@ -186,16 +186,18 @@ export function Showcase({ badge, title, subtitle, tabs, cta, fallback }: Showca
             </div>
           </motion.div>
 
-          <div className="space-y-5">
-            <div className="inline-flex items-center gap-2 rounded-full border border-rpm-love/30 bg-rpm-love/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-rpm-love">
-              <Icon className="h-3.5 w-3.5" />
-              {current.label}
+          <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+            <div className="max-w-2xl space-y-3">
+              <div className="inline-flex items-center gap-2 rounded-full border border-rpm-love/30 bg-rpm-love/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-rpm-love">
+                <Icon className="h-3.5 w-3.5" />
+                {current.label}
+              </div>
+              <h3 className="font-display text-2xl text-rpm-text text-balance">{current.label}</h3>
+              <p className="text-base leading-relaxed text-rpm-subtle">{current.caption}</p>
             </div>
-            <h3 className="font-display text-2xl text-rpm-text text-balance">{current.label}</h3>
-            <p className="text-base leading-relaxed text-rpm-subtle">{current.caption}</p>
             <a
               href={current.href}
-              className="inline-flex items-center gap-2 rounded-full bg-rpm-rose px-5 py-2.5 text-sm font-medium text-rpm-base transition hover:bg-rpm-foam"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-rpm-rose px-5 py-2.5 text-sm font-medium text-rpm-base transition hover:bg-rpm-foam"
             >
               {cta} <ArrowRight className="h-4 w-4" />
             </a>

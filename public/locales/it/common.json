@@ -513,7 +513,7 @@
       "kanban": "Kanban"
     },
     "captions": {
-      "tui": "Chat in terminale con streaming, strumenti, approvazioni e orchestrazione delle sessioni.",
+      "tui": "Terminale con banner, skill caricate, strumenti e stato della sessione.",
       "dashboard": "Sessioni, canali, skill, MCP e webhook dal browser.",
       "kanban": "Lavoro multi-agente coordinato su un tabellone SQLite."
     },
