@@ -3,6 +3,10 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    # Rebuild daily so the build-time release fallback and the static version
+    # label never drift far behind the release GitHub marks as latest.
+    - cron: "0 6 * * *"
   workflow_dispatch:
 
 permissions:
