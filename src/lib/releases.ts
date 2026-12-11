@@ -60,7 +60,7 @@ const WINDOWS_BUNDLE = "resources.zip";
 const LINUX_CLI = "alice-linux-x86_64.tar.gz";
 
 /** Last known-good tag: only used when the API can't be reached. */
-const FALLBACK_TAG = "v0.24.0";
+const FALLBACK_TAG = "v0.26.4";
 
 const asset = (
   name: string,
@@ -175,7 +175,7 @@ async function fetchLatest(): Promise<ReleaseInfo> {
   return {
     tag,
     version: tag.replace(/^v/, ""),
-    pageUrl: rel.html_url ?? `${RELEASES_PAGE}/tag/${tag}`,
+    pageUrl: RELEASES_PAGE,
     windowsInstaller: installer,
     windowsPortable,
     windowsResources,
