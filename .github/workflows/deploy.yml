@@ -79,6 +79,8 @@ jobs:
         working-directory: alice-agent/website
 
       - name: Build landing (Astro)
+        env:
+          PUBLIC_GA_MEASUREMENT_ID: ${{ vars.PUBLIC_GA_MEASUREMENT_ID }}
         run: npm run build
 
       - name: Publish docs under dist/docs

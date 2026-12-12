@@ -9,6 +9,7 @@ import { ClientRouter } from "astro:transitions";
 import { Navigation } from "./Navigation";
 import Footer from "./Footer.astro";
 import SEO from "./SEO.astro";
+import Analytics from "./Analytics.astro";
 import { getT } from "../i18n.server";
 
 interface Props {
@@ -80,6 +81,7 @@ const navLabels = {
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <SEO title={title} description={desc} image={image} lang={lng} pathname={Astro.url.pathname} alternates={alternates} />
+    <Analytics />
     <slot name="head" />
     <ClientRouter />
   </head>
