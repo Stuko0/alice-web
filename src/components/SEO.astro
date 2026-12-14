@@ -59,26 +59,42 @@ const softwareVersionValue = release.version;
 <meta name="twitter:image" content={`${origin}${image}`} />
 <script type="application/ld+json" set:html={JSON.stringify({
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: "Alice Agent",
-  description,
-  url: canonical,
-  applicationCategory: "ProductivityApplication",
-  operatingSystem: "macOS, Windows, Linux",
-  softwareVersion: softwareVersionValue,
-  license: "https://opensource.org/licenses/MIT",
-  offers: {
-    "@type": "Offer",
-    price: "0",
-    priceCurrency: "USD",
-  },
-  author: {
-    "@type": "Person",
-    name: "Stuko0",
-  },
-  codeRepository: "https://github.com/Stuko0/alice-agent",
-  sameAs: [
-    "https://github.com/Stuko0",
-    "https://github.com/Stuko0/alice-agent",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      name: "Alice Agent by Stuko",
+      alternateName: ["Stuko Alice", "Alice Agent"],
+      description,
+      url: canonical,
+      applicationCategory: "ProductivityApplication",
+      operatingSystem: "macOS, Windows, Linux",
+      softwareVersion: softwareVersionValue,
+      license: "https://opensource.org/licenses/MIT",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      author: { "@id": "https://stuko.dev/#person" },
+      publisher: { "@id": "https://stuko.dev/#organization" },
+      codeRepository: "https://github.com/Stuko0/alice-agent",
+      sameAs: [
+        "https://github.com/Stuko0/alice-agent",
+        "https://pypi.org/project/alice-agent/",
+        "https://stuko.dev",
+        "https://store.stuko.dev",
+      ],
+    },
+    {
+      "@type": "Person",
+      "@id": "https://stuko.dev/#person",
+      name: "Alexander Villanueva Porcel",
+      alternateName: "Stuko0",
+      url: "https://stuko.dev",
+      sameAs: ["https://github.com/Stuko0", "https://alice-agent.stuko.dev"],
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://stuko.dev/#organization",
+      name: "Stuko",
+      url: "https://stuko.dev",
+      sameAs: ["https://github.com/Stuko0", "https://store.stuko.dev"],
+    },
   ],
 })} />

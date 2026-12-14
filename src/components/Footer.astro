@@ -19,6 +19,10 @@ const resourcesLinks = [
   { label: t.footer.resourcesLinks.cliReference, href: "https://alice-agent.stuko.dev/docs/reference/cli-commands" },
   { label: t.footer.resourcesLinks.faqTroubleshooting, href: "https://alice-agent.stuko.dev/docs/reference/faq" },
   { label: t.footer.resourcesLinks.blog, href: `/${lng}/blog` },
+  // Evergreen guides: each targets a distinct search intent and links deeper into docs.
+  { label: "Memory across sessions", href: `/${lng}/blog/ai-agent-memory-across-sessions/` },
+  { label: "Agent skills that get reused", href: `/${lng}/blog/ai-agent-skills-that-actually-reuse/` },
+  { label: "Computer-use grounding", href: `/${lng}/blog/open-source-computer-use-agent-grounding/` },
 ];
 
 const suitIcon = (i: number) => ["♠", "♥", "♣", "♦"][i % 4];
