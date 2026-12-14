@@ -1,0 +1,61 @@
+---
+import Layout from "../../../components/Layout.astro";
+import ContactForm from "../../../components/ContactForm";
+import { contact, type Lng } from "../../../lib/legal-content";
+
+export const getStaticPaths = () => [
+  { params: { lang: "es" }, props: { lng: "es" } },
+  { params: { lang: "en" }, props: { lng: "en" } },
+  { params: { lang: "it" }, props: { lng: "it" } },
+];
+
+const lng = (Astro.props.lng ?? Astro.currentLocale ?? "es") as Lng;
+const page = contact[lng];
+---
+
+<Layout title={`${page.title} — Alice Agent`} description={page.subtitle}>
+  <div class="relative overflow-hidden bg-rpm-base py-24">
+    <div class="fabric-pattern"></div>
+    <div class="section-vignette"></div>
+    <div class="relative mx-auto max-w-4xl px-6">
+      <header class="mb-12 text-center">
+        <div class="header-ornate mb-6">
+          <span aria-hidden class="suit-spade">♠</span>
+          <span class="line" style="background: linear-gradient(90deg, transparent, var(--color-rpm-gold))"></span>
+          <span aria-hidden class="suit-diamond">♦</span>
+          <span class="line" style="background: linear-gradient(90deg, var(--color-rpm-gold), transparent)"></span>
+          <span aria-hidden class="suit-spade">♠</span>
+        </div>
+        <h1 class="font-display text-4xl leading-tight text-rpm-text sm:text-5xl">{page.title}</h1>
+        <p class="mt-4 text-lg text-rpm-subtle">{page.subtitle}</p>
+      </header>
+
+      <section class="mb-14">
+        <h2 class="font-display text-2xl text-rpm-text">{page.channelsHeading}</h2>
+        <div class="mt-5 grid gap-3 sm:grid-cols-2">
+          {page.channels.map((channel) => (
+            <div class="rounded-xl border border-rpm-highlight-med/40 bg-rpm-surface/50 p-4">
+              <div class="text-xs font-semibold uppercase tracking-widest text-rpm-muted">{channel.label}</div>
+              <a href={`mailto:${channel.address}`} class="mt-1 block font-medium text-rpm-iris hover:underline">
+                {channel.address}
+              </a>
+              <p class="mt-1 text-xs text-rpm-subtle">{channel.use}</p>
+            </div>
+          ))}
+        </div>
+        <p class="mt-4 text-xs text-rpm-muted">{page.issueNote}</p>
+      </section>
+
+      <section class="rounded-2xl border border-rpm-highlight-low/60 bg-rpm-surface/30 p-6 sm:p-8">
+        <h2 class="font-display text-2xl text-rpm-text">{page.formHeading}</h2>
+        <p class="mb-6 mt-2 text-sm text-rpm-subtle">{page.formNote}</p>
+        <ContactForm labels={{ name: page.name, email: page.email, topic: page.topic, message: page.message, send: page.send, sending: page.sending, sent: page.sent, topics: page.topics, error: page.error }} client:load />
+      </section>
+
+      <div class="mt-12 flex flex-wrap gap-4 text-sm">
+        <a href={`/${lng}/legal/privacy`} class="text-rpm-iris hover:underline">Privacy Policy</a>
+        <a href={`/${lng}/`} class="text-rpm-muted hover:text-rpm-text">← Alice Agent</a>
+      </div>
+    </div>
+  </div>
+</Layout>
